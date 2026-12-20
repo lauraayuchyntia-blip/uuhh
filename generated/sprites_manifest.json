@@ -1,0 +1,3057 @@
+{
+  "archives": {
+    "rac-art.cct": [
+      {
+        "cast_id": 8,
+        "width": 1,
+        "height": 1,
+        "depth": 32,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-art/cast_8.png"
+      },
+      {
+        "cast_id": 366,
+        "width": 92,
+        "height": 47,
+        "depth": 36896,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-art/cast_366.png"
+      },
+      {
+        "cast_id": 368,
+        "width": 92,
+        "height": 47,
+        "depth": 36896,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-art/cast_368.png"
+      },
+      {
+        "cast_id": 498,
+        "width": 67,
+        "height": 35,
+        "depth": 36896,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-art/cast_498.png"
+      },
+      {
+        "cast_id": 499,
+        "width": 91,
+        "height": 16,
+        "depth": 36896,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-art/cast_499.png"
+      },
+      {
+        "cast_id": 500,
+        "width": 188,
+        "height": 35,
+        "depth": 36896,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-art/cast_500.png"
+      }
+    ],
+    "rac-bonus.cct": [
+      {
+        "cast_id": 30,
+        "width": 48,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-bonus/cast_30.png"
+      },
+      {
+        "cast_id": 38,
+        "width": 48,
+        "height": 48,
+        "depth": 36896,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-bonus/cast_38.png"
+      },
+      {
+        "cast_id": 61,
+        "width": 30,
+        "height": 30,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-bonus/cast_61.png"
+      }
+    ],
+    "rac-enem.cct": [
+      {
+        "cast_id": 246,
+        "width": 43,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_246.png"
+      },
+      {
+        "cast_id": 248,
+        "width": 59,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_248.png"
+      },
+      {
+        "cast_id": 252,
+        "width": 28,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_252.png"
+      },
+      {
+        "cast_id": 253,
+        "width": 28,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_253.png"
+      },
+      {
+        "cast_id": 254,
+        "width": 32,
+        "height": 51,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_254.png"
+      },
+      {
+        "cast_id": 255,
+        "width": 34,
+        "height": 51,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_255.png"
+      },
+      {
+        "cast_id": 256,
+        "width": 48,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_256.png"
+      },
+      {
+        "cast_id": 257,
+        "width": 47,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_257.png"
+      },
+      {
+        "cast_id": 258,
+        "width": 78,
+        "height": 38,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_258.png"
+      },
+      {
+        "cast_id": 259,
+        "width": 77,
+        "height": 42,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_259.png"
+      },
+      {
+        "cast_id": 260,
+        "width": 37,
+        "height": 51,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_260.png"
+      },
+      {
+        "cast_id": 261,
+        "width": 37,
+        "height": 51,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_261.png"
+      },
+      {
+        "cast_id": 262,
+        "width": 74,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_262.png"
+      },
+      {
+        "cast_id": 263,
+        "width": 72,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_263.png"
+      },
+      {
+        "cast_id": 264,
+        "width": 42,
+        "height": 59,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_264.png"
+      },
+      {
+        "cast_id": 265,
+        "width": 42,
+        "height": 40,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_265.png"
+      },
+      {
+        "cast_id": 266,
+        "width": 68,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_266.png"
+      },
+      {
+        "cast_id": 267,
+        "width": 68,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_267.png"
+      },
+      {
+        "cast_id": 268,
+        "width": 74,
+        "height": 41,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_268.png"
+      },
+      {
+        "cast_id": 269,
+        "width": 72,
+        "height": 36,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_269.png"
+      },
+      {
+        "cast_id": 270,
+        "width": 73,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_270.png"
+      },
+      {
+        "cast_id": 271,
+        "width": 67,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_271.png"
+      },
+      {
+        "cast_id": 272,
+        "width": 71,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_272.png"
+      },
+      {
+        "cast_id": 273,
+        "width": 68,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_273.png"
+      },
+      {
+        "cast_id": 274,
+        "width": 74,
+        "height": 41,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_274.png"
+      },
+      {
+        "cast_id": 275,
+        "width": 72,
+        "height": 36,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_275.png"
+      },
+      {
+        "cast_id": 276,
+        "width": 75,
+        "height": 41,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_276.png"
+      },
+      {
+        "cast_id": 277,
+        "width": 72,
+        "height": 36,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_277.png"
+      },
+      {
+        "cast_id": 278,
+        "width": 158,
+        "height": 51,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_278.png"
+      },
+      {
+        "cast_id": 279,
+        "width": 158,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_279.png"
+      },
+      {
+        "cast_id": 280,
+        "width": 152,
+        "height": 51,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_280.png"
+      },
+      {
+        "cast_id": 281,
+        "width": 153,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_281.png"
+      },
+      {
+        "cast_id": 282,
+        "width": 32,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_282.png"
+      },
+      {
+        "cast_id": 283,
+        "width": 32,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_283.png"
+      },
+      {
+        "cast_id": 284,
+        "width": 28,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_284.png"
+      },
+      {
+        "cast_id": 285,
+        "width": 28,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_285.png"
+      },
+      {
+        "cast_id": 286,
+        "width": 35,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_286.png"
+      },
+      {
+        "cast_id": 287,
+        "width": 35,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_287.png"
+      },
+      {
+        "cast_id": 288,
+        "width": 31,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_288.png"
+      },
+      {
+        "cast_id": 289,
+        "width": 31,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_289.png"
+      },
+      {
+        "cast_id": 290,
+        "width": 34,
+        "height": 43,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_290.png"
+      },
+      {
+        "cast_id": 291,
+        "width": 33,
+        "height": 44,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_291.png"
+      },
+      {
+        "cast_id": 294,
+        "width": 31,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_294.png"
+      },
+      {
+        "cast_id": 295,
+        "width": 31,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_295.png"
+      },
+      {
+        "cast_id": 296,
+        "width": 32,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_296.png"
+      },
+      {
+        "cast_id": 297,
+        "width": 32,
+        "height": 36,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_297.png"
+      },
+      {
+        "cast_id": 298,
+        "width": 41,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_298.png"
+      },
+      {
+        "cast_id": 299,
+        "width": 43,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_299.png"
+      },
+      {
+        "cast_id": 300,
+        "width": 27,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_300.png"
+      },
+      {
+        "cast_id": 301,
+        "width": 28,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_301.png"
+      },
+      {
+        "cast_id": 302,
+        "width": 38,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_302.png"
+      },
+      {
+        "cast_id": 303,
+        "width": 37,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_303.png"
+      },
+      {
+        "cast_id": 305,
+        "width": 37,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_305.png"
+      },
+      {
+        "cast_id": 306,
+        "width": 25,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_306.png"
+      },
+      {
+        "cast_id": 352,
+        "width": 25,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_352.png"
+      },
+      {
+        "cast_id": 353,
+        "width": 50,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_353.png"
+      },
+      {
+        "cast_id": 354,
+        "width": 48,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_354.png"
+      },
+      {
+        "cast_id": 357,
+        "width": 44,
+        "height": 55,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_357.png"
+      },
+      {
+        "cast_id": 358,
+        "width": 42,
+        "height": 53,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_358.png"
+      },
+      {
+        "cast_id": 359,
+        "width": 52,
+        "height": 56,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_359.png"
+      },
+      {
+        "cast_id": 360,
+        "width": 56,
+        "height": 55,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_360.png"
+      },
+      {
+        "cast_id": 361,
+        "width": 37,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_361.png"
+      },
+      {
+        "cast_id": 362,
+        "width": 36,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_362.png"
+      },
+      {
+        "cast_id": 367,
+        "width": 38,
+        "height": 51,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_367.png"
+      },
+      {
+        "cast_id": 368,
+        "width": 39,
+        "height": 51,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_368.png"
+      },
+      {
+        "cast_id": 369,
+        "width": 40,
+        "height": 56,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_369.png"
+      },
+      {
+        "cast_id": 370,
+        "width": 40,
+        "height": 56,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_370.png"
+      },
+      {
+        "cast_id": 371,
+        "width": 41,
+        "height": 52,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_371.png"
+      },
+      {
+        "cast_id": 372,
+        "width": 39,
+        "height": 50,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_372.png"
+      },
+      {
+        "cast_id": 377,
+        "width": 47,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_377.png"
+      },
+      {
+        "cast_id": 378,
+        "width": 47,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_378.png"
+      },
+      {
+        "cast_id": 379,
+        "width": 79,
+        "height": 48,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_379.png"
+      },
+      {
+        "cast_id": 380,
+        "width": 82,
+        "height": 47,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_380.png"
+      },
+      {
+        "cast_id": 381,
+        "width": 48,
+        "height": 48,
+        "depth": 36896,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_381.png"
+      },
+      {
+        "cast_id": 383,
+        "width": 50,
+        "height": 42,
+        "depth": 4,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_383.png"
+      },
+      {
+        "cast_id": 384,
+        "width": 50,
+        "height": 42,
+        "depth": 4,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_384.png"
+      },
+      {
+        "cast_id": 385,
+        "width": 50,
+        "height": 42,
+        "depth": 4,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_385.png"
+      },
+      {
+        "cast_id": 386,
+        "width": 50,
+        "height": 42,
+        "depth": 4,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_386.png"
+      },
+      {
+        "cast_id": 387,
+        "width": 50,
+        "height": 42,
+        "depth": 4,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_387.png"
+      },
+      {
+        "cast_id": 388,
+        "width": 50,
+        "height": 42,
+        "depth": 4,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_388.png"
+      },
+      {
+        "cast_id": 389,
+        "width": 48,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_389.png"
+      },
+      {
+        "cast_id": 401,
+        "width": 28,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_401.png"
+      },
+      {
+        "cast_id": 402,
+        "width": 34,
+        "height": 51,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_402.png"
+      },
+      {
+        "cast_id": 403,
+        "width": 47,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_403.png"
+      },
+      {
+        "cast_id": 405,
+        "width": 37,
+        "height": 51,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_405.png"
+      },
+      {
+        "cast_id": 406,
+        "width": 31,
+        "height": 39,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_406.png"
+      },
+      {
+        "cast_id": 407,
+        "width": 44,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_407.png"
+      },
+      {
+        "cast_id": 417,
+        "width": 26,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_417.png"
+      },
+      {
+        "cast_id": 419,
+        "width": 68,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_419.png"
+      },
+      {
+        "cast_id": 420,
+        "width": 158,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_420.png"
+      },
+      {
+        "cast_id": 425,
+        "width": 153,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_425.png"
+      },
+      {
+        "cast_id": 433,
+        "width": 60,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_433.png"
+      },
+      {
+        "cast_id": 437,
+        "width": 32,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_437.png"
+      },
+      {
+        "cast_id": 438,
+        "width": 27,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_438.png"
+      },
+      {
+        "cast_id": 439,
+        "width": 34,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_439.png"
+      },
+      {
+        "cast_id": 440,
+        "width": 31,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_440.png"
+      },
+      {
+        "cast_id": 441,
+        "width": 30,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_441.png"
+      },
+      {
+        "cast_id": 442,
+        "width": 33,
+        "height": 44,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_442.png"
+      },
+      {
+        "cast_id": 443,
+        "width": 39,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_443.png"
+      },
+      {
+        "cast_id": 444,
+        "width": 28,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_444.png"
+      },
+      {
+        "cast_id": 445,
+        "width": 37,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_445.png"
+      },
+      {
+        "cast_id": 447,
+        "width": 25,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_447.png"
+      },
+      {
+        "cast_id": 448,
+        "width": 48,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_448.png"
+      },
+      {
+        "cast_id": 450,
+        "width": 42,
+        "height": 53,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_450.png"
+      },
+      {
+        "cast_id": 451,
+        "width": 56,
+        "height": 55,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_451.png"
+      },
+      {
+        "cast_id": 452,
+        "width": 36,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_452.png"
+      },
+      {
+        "cast_id": 455,
+        "width": 45,
+        "height": 51,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_455.png"
+      },
+      {
+        "cast_id": 456,
+        "width": 40,
+        "height": 56,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_456.png"
+      },
+      {
+        "cast_id": 457,
+        "width": 39,
+        "height": 50,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_457.png"
+      },
+      {
+        "cast_id": 460,
+        "width": 48,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_460.png"
+      },
+      {
+        "cast_id": 463,
+        "width": 159,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_463.png"
+      },
+      {
+        "cast_id": 464,
+        "width": 167,
+        "height": 47,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_464.png"
+      },
+      {
+        "cast_id": 466,
+        "width": 137,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_466.png"
+      },
+      {
+        "cast_id": 468,
+        "width": 48,
+        "height": 36,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_468.png"
+      },
+      {
+        "cast_id": 469,
+        "width": 44,
+        "height": 47,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_469.png"
+      },
+      {
+        "cast_id": 470,
+        "width": 198,
+        "height": 39,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_470.png"
+      },
+      {
+        "cast_id": 471,
+        "width": 395,
+        "height": 40,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_471.png"
+      },
+      {
+        "cast_id": 472,
+        "width": 180,
+        "height": 39,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_472.png"
+      },
+      {
+        "cast_id": 474,
+        "width": 132,
+        "height": 48,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_474.png"
+      },
+      {
+        "cast_id": 475,
+        "width": 65,
+        "height": 38,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_475.png"
+      },
+      {
+        "cast_id": 476,
+        "width": 64,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_476.png"
+      },
+      {
+        "cast_id": 477,
+        "width": 62,
+        "height": 39,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_477.png"
+      },
+      {
+        "cast_id": 478,
+        "width": 62,
+        "height": 39,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_478.png"
+      },
+      {
+        "cast_id": 479,
+        "width": 62,
+        "height": 39,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_479.png"
+      },
+      {
+        "cast_id": 480,
+        "width": 65,
+        "height": 38,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_480.png"
+      },
+      {
+        "cast_id": 481,
+        "width": 64,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_481.png"
+      },
+      {
+        "cast_id": 482,
+        "width": 91,
+        "height": 51,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_482.png"
+      },
+      {
+        "cast_id": 483,
+        "width": 89,
+        "height": 53,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_483.png"
+      },
+      {
+        "cast_id": 484,
+        "width": 97,
+        "height": 46,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_484.png"
+      },
+      {
+        "cast_id": 485,
+        "width": 108,
+        "height": 53,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_485.png"
+      },
+      {
+        "cast_id": 486,
+        "width": 69,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_486.png"
+      },
+      {
+        "cast_id": 488,
+        "width": 70,
+        "height": 43,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_488.png"
+      },
+      {
+        "cast_id": 489,
+        "width": 150,
+        "height": 47,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_489.png"
+      },
+      {
+        "cast_id": 492,
+        "width": 76,
+        "height": 57,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_492.png"
+      },
+      {
+        "cast_id": 493,
+        "width": 76,
+        "height": 57,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_493.png"
+      },
+      {
+        "cast_id": 495,
+        "width": 85,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_495.png"
+      },
+      {
+        "cast_id": 565,
+        "width": 79,
+        "height": 51,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_565.png"
+      },
+      {
+        "cast_id": 588,
+        "width": 29,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_588.png"
+      },
+      {
+        "cast_id": 590,
+        "width": 39,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_590.png"
+      },
+      {
+        "cast_id": 617,
+        "width": 48,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_617.png"
+      },
+      {
+        "cast_id": 618,
+        "width": 48,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_618.png"
+      },
+      {
+        "cast_id": 619,
+        "width": 72,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_619.png"
+      },
+      {
+        "cast_id": 620,
+        "width": 72,
+        "height": 36,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_620.png"
+      },
+      {
+        "cast_id": 621,
+        "width": 67,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_621.png"
+      },
+      {
+        "cast_id": 622,
+        "width": 68,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_622.png"
+      },
+      {
+        "cast_id": 623,
+        "width": 72,
+        "height": 36,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_623.png"
+      },
+      {
+        "cast_id": 625,
+        "width": 80,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_625.png"
+      },
+      {
+        "cast_id": 626,
+        "width": 77,
+        "height": 42,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_626.png"
+      },
+      {
+        "cast_id": 630,
+        "width": 72,
+        "height": 36,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_630.png"
+      },
+      {
+        "cast_id": 638,
+        "width": 32,
+        "height": 53,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_638.png"
+      },
+      {
+        "cast_id": 639,
+        "width": 97,
+        "height": 48,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_639.png"
+      },
+      {
+        "cast_id": 640,
+        "width": 144,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_640.png"
+      },
+      {
+        "cast_id": 641,
+        "width": 144,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_641.png"
+      },
+      {
+        "cast_id": 643,
+        "width": 96,
+        "height": 48,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_643.png"
+      },
+      {
+        "cast_id": 644,
+        "width": 48,
+        "height": 48,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_644.png"
+      },
+      {
+        "cast_id": 645,
+        "width": 148,
+        "height": 48,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_645.png"
+      },
+      {
+        "cast_id": 646,
+        "width": 148,
+        "height": 48,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_646.png"
+      },
+      {
+        "cast_id": 647,
+        "width": 175,
+        "height": 58,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_647.png"
+      },
+      {
+        "cast_id": 648,
+        "width": 148,
+        "height": 48,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_648.png"
+      },
+      {
+        "cast_id": 649,
+        "width": 148,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_649.png"
+      },
+      {
+        "cast_id": 652,
+        "width": 92,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_652.png"
+      },
+      {
+        "cast_id": 653,
+        "width": 32,
+        "height": 51,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_653.png"
+      },
+      {
+        "cast_id": 655,
+        "width": 94,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_655.png"
+      },
+      {
+        "cast_id": 656,
+        "width": 94,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_656.png"
+      },
+      {
+        "cast_id": 657,
+        "width": 94,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_657.png"
+      },
+      {
+        "cast_id": 658,
+        "width": 107,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_658.png"
+      },
+      {
+        "cast_id": 659,
+        "width": 32,
+        "height": 53,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_659.png"
+      },
+      {
+        "cast_id": 661,
+        "width": 48,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_661.png"
+      },
+      {
+        "cast_id": 662,
+        "width": 79,
+        "height": 51,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_662.png"
+      },
+      {
+        "cast_id": 663,
+        "width": 79,
+        "height": 51,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_663.png"
+      },
+      {
+        "cast_id": 665,
+        "width": 26,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_665.png"
+      },
+      {
+        "cast_id": 666,
+        "width": 50,
+        "height": 42,
+        "depth": 4,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_666.png"
+      },
+      {
+        "cast_id": 667,
+        "width": 50,
+        "height": 42,
+        "depth": 4,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_667.png"
+      },
+      {
+        "cast_id": 668,
+        "width": 50,
+        "height": 42,
+        "depth": 4,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_668.png"
+      },
+      {
+        "cast_id": 669,
+        "width": 50,
+        "height": 42,
+        "depth": 4,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_669.png"
+      },
+      {
+        "cast_id": 670,
+        "width": 50,
+        "height": 42,
+        "depth": 4,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_670.png"
+      },
+      {
+        "cast_id": 671,
+        "width": 50,
+        "height": 42,
+        "depth": 4,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_671.png"
+      },
+      {
+        "cast_id": 672,
+        "width": 89,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_672.png"
+      },
+      {
+        "cast_id": 673,
+        "width": 54,
+        "height": 40,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_673.png"
+      },
+      {
+        "cast_id": 674,
+        "width": 54,
+        "height": 45,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_674.png"
+      },
+      {
+        "cast_id": 675,
+        "width": 50,
+        "height": 42,
+        "depth": 4,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_675.png"
+      },
+      {
+        "cast_id": 676,
+        "width": 52,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_676.png"
+      },
+      {
+        "cast_id": 678,
+        "width": 105,
+        "height": 33,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_678.png"
+      },
+      {
+        "cast_id": 679,
+        "width": 52,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_679.png"
+      },
+      {
+        "cast_id": 680,
+        "width": 107,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_680.png"
+      },
+      {
+        "cast_id": 681,
+        "width": 52,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_681.png"
+      },
+      {
+        "cast_id": 682,
+        "width": 52,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_682.png"
+      },
+      {
+        "cast_id": 683,
+        "width": 100,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_683.png"
+      },
+      {
+        "cast_id": 685,
+        "width": 107,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_685.png"
+      },
+      {
+        "cast_id": 686,
+        "width": 82,
+        "height": 47,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_686.png"
+      },
+      {
+        "cast_id": 688,
+        "width": 96,
+        "height": 49,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_688.png"
+      },
+      {
+        "cast_id": 691,
+        "width": 82,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_691.png"
+      },
+      {
+        "cast_id": 692,
+        "width": 80,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_692.png"
+      },
+      {
+        "cast_id": 694,
+        "width": 42,
+        "height": 40,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_694.png"
+      },
+      {
+        "cast_id": 695,
+        "width": 110,
+        "height": 53,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_695.png"
+      },
+      {
+        "cast_id": 698,
+        "width": 52,
+        "height": 52,
+        "depth": 8200,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_698.png"
+      },
+      {
+        "cast_id": 702,
+        "width": 32,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_702.png"
+      },
+      {
+        "cast_id": 703,
+        "width": 32,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_703.png"
+      },
+      {
+        "cast_id": 704,
+        "width": 113,
+        "height": 55,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_704.png"
+      },
+      {
+        "cast_id": 710,
+        "width": 32,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_710.png"
+      },
+      {
+        "cast_id": 752,
+        "width": 48,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_752.png"
+      },
+      {
+        "cast_id": 798,
+        "width": 48,
+        "height": 38,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_798.png"
+      },
+      {
+        "cast_id": 820,
+        "width": 28,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_820.png"
+      },
+      {
+        "cast_id": 837,
+        "width": 48,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_837.png"
+      },
+      {
+        "cast_id": 900,
+        "width": 43,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_900.png"
+      },
+      {
+        "cast_id": 985,
+        "width": 60,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_985.png"
+      },
+      {
+        "cast_id": 986,
+        "width": 48,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_986.png"
+      },
+      {
+        "cast_id": 987,
+        "width": 60,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_987.png"
+      },
+      {
+        "cast_id": 988,
+        "width": 32,
+        "height": 36,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_988.png"
+      },
+      {
+        "cast_id": 989,
+        "width": 26,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_989.png"
+      },
+      {
+        "cast_id": 990,
+        "width": 148,
+        "height": 48,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_990.png"
+      },
+      {
+        "cast_id": 996,
+        "width": 48,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_996.png"
+      },
+      {
+        "cast_id": 1000,
+        "width": 48,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1000.png"
+      },
+      {
+        "cast_id": 1026,
+        "width": 37,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1026.png"
+      },
+      {
+        "cast_id": 1036,
+        "width": 42,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1036.png"
+      },
+      {
+        "cast_id": 1038,
+        "width": 43,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1038.png"
+      },
+      {
+        "cast_id": 1039,
+        "width": 21,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1039.png"
+      },
+      {
+        "cast_id": 1040,
+        "width": 48,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1040.png"
+      },
+      {
+        "cast_id": 1041,
+        "width": 48,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1041.png"
+      },
+      {
+        "cast_id": 1042,
+        "width": 70,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1042.png"
+      },
+      {
+        "cast_id": 1043,
+        "width": 42,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1043.png"
+      },
+      {
+        "cast_id": 1044,
+        "width": 70,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1044.png"
+      },
+      {
+        "cast_id": 1045,
+        "width": 48,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1045.png"
+      },
+      {
+        "cast_id": 1046,
+        "width": 70,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1046.png"
+      },
+      {
+        "cast_id": 1047,
+        "width": 48,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1047.png"
+      },
+      {
+        "cast_id": 1048,
+        "width": 42,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1048.png"
+      },
+      {
+        "cast_id": 1054,
+        "width": 52,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1054.png"
+      },
+      {
+        "cast_id": 1179,
+        "width": 48,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1179.png"
+      },
+      {
+        "cast_id": 1180,
+        "width": 48,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1180.png"
+      },
+      {
+        "cast_id": 1181,
+        "width": 48,
+        "height": 48,
+        "depth": 45088,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-enem/cast_1181.png"
+      }
+    ],
+    "rac-obst.cct": [
+      {
+        "cast_id": 129,
+        "width": 49,
+        "height": 145,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_129.png"
+      },
+      {
+        "cast_id": 131,
+        "width": 46,
+        "height": 103,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_131.png"
+      },
+      {
+        "cast_id": 132,
+        "width": 45,
+        "height": 111,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_132.png"
+      },
+      {
+        "cast_id": 133,
+        "width": 48,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_133.png"
+      },
+      {
+        "cast_id": 134,
+        "width": 47,
+        "height": 133,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_134.png"
+      },
+      {
+        "cast_id": 135,
+        "width": 131,
+        "height": 55,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_135.png"
+      },
+      {
+        "cast_id": 136,
+        "width": 46,
+        "height": 154,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_136.png"
+      },
+      {
+        "cast_id": 137,
+        "width": 124,
+        "height": 60,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_137.png"
+      },
+      {
+        "cast_id": 140,
+        "width": 48,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_140.png"
+      },
+      {
+        "cast_id": 141,
+        "width": 48,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_141.png"
+      },
+      {
+        "cast_id": 142,
+        "width": 42,
+        "height": 139,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_142.png"
+      },
+      {
+        "cast_id": 143,
+        "width": 136,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_143.png"
+      },
+      {
+        "cast_id": 144,
+        "width": 66,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_144.png"
+      },
+      {
+        "cast_id": 146,
+        "width": 45,
+        "height": 85,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_146.png"
+      },
+      {
+        "cast_id": 147,
+        "width": 121,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_147.png"
+      },
+      {
+        "cast_id": 148,
+        "width": 48,
+        "height": 136,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_148.png"
+      },
+      {
+        "cast_id": 149,
+        "width": 44,
+        "height": 53,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_149.png"
+      },
+      {
+        "cast_id": 150,
+        "width": 36,
+        "height": 54,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_150.png"
+      },
+      {
+        "cast_id": 152,
+        "width": 135,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_152.png"
+      },
+      {
+        "cast_id": 154,
+        "width": 170,
+        "height": 106,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_154.png"
+      },
+      {
+        "cast_id": 155,
+        "width": 42,
+        "height": 44,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_155.png"
+      },
+      {
+        "cast_id": 157,
+        "width": 48,
+        "height": 49,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_157.png"
+      },
+      {
+        "cast_id": 158,
+        "width": 89,
+        "height": 53,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_158.png"
+      },
+      {
+        "cast_id": 159,
+        "width": 108,
+        "height": 53,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_159.png"
+      },
+      {
+        "cast_id": 160,
+        "width": 62,
+        "height": 39,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_160.png"
+      },
+      {
+        "cast_id": 161,
+        "width": 94,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_161.png"
+      },
+      {
+        "cast_id": 162,
+        "width": 67,
+        "height": 179,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_162.png"
+      },
+      {
+        "cast_id": 163,
+        "width": 107,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_163.png"
+      },
+      {
+        "cast_id": 164,
+        "width": 89,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_164.png"
+      },
+      {
+        "cast_id": 165,
+        "width": 97,
+        "height": 46,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_165.png"
+      },
+      {
+        "cast_id": 166,
+        "width": 91,
+        "height": 51,
+        "depth": 16392,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_166.png"
+      },
+      {
+        "cast_id": 167,
+        "width": 59,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_167.png"
+      },
+      {
+        "cast_id": 175,
+        "width": 48,
+        "height": 95,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_175.png"
+      },
+      {
+        "cast_id": 176,
+        "width": 48,
+        "height": 95,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_176.png"
+      },
+      {
+        "cast_id": 177,
+        "width": 48,
+        "height": 92,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_177.png"
+      },
+      {
+        "cast_id": 178,
+        "width": 106,
+        "height": 95,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_178.png"
+      },
+      {
+        "cast_id": 179,
+        "width": 48,
+        "height": 96,
+        "depth": 36896,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_179.png"
+      },
+      {
+        "cast_id": 180,
+        "width": 94,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_180.png"
+      },
+      {
+        "cast_id": 181,
+        "width": 50,
+        "height": 93,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_181.png"
+      },
+      {
+        "cast_id": 183,
+        "width": 75,
+        "height": 84,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_183.png"
+      },
+      {
+        "cast_id": 184,
+        "width": 48,
+        "height": 144,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_184.png"
+      },
+      {
+        "cast_id": 185,
+        "width": 144,
+        "height": 53,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_185.png"
+      },
+      {
+        "cast_id": 186,
+        "width": 45,
+        "height": 53,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_186.png"
+      },
+      {
+        "cast_id": 188,
+        "width": 134,
+        "height": 35,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_188.png"
+      },
+      {
+        "cast_id": 189,
+        "width": 42,
+        "height": 80,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_189.png"
+      },
+      {
+        "cast_id": 190,
+        "width": 77,
+        "height": 106,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_190.png"
+      },
+      {
+        "cast_id": 191,
+        "width": 48,
+        "height": 144,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_191.png"
+      },
+      {
+        "cast_id": 192,
+        "width": 45,
+        "height": 53,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_192.png"
+      },
+      {
+        "cast_id": 193,
+        "width": 144,
+        "height": 53,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_193.png"
+      },
+      {
+        "cast_id": 194,
+        "width": 104,
+        "height": 65,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_194.png"
+      },
+      {
+        "cast_id": 195,
+        "width": 58,
+        "height": 105,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_195.png"
+      },
+      {
+        "cast_id": 197,
+        "width": 144,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_197.png"
+      },
+      {
+        "cast_id": 198,
+        "width": 59,
+        "height": 31,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_198.png"
+      },
+      {
+        "cast_id": 199,
+        "width": 64,
+        "height": 44,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_199.png"
+      },
+      {
+        "cast_id": 200,
+        "width": 53,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_200.png"
+      },
+      {
+        "cast_id": 201,
+        "width": 45,
+        "height": 67,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_201.png"
+      },
+      {
+        "cast_id": 202,
+        "width": 24,
+        "height": 31,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_202.png"
+      },
+      {
+        "cast_id": 203,
+        "width": 192,
+        "height": 128,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_203.png"
+      },
+      {
+        "cast_id": 204,
+        "width": 159,
+        "height": 122,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_204.png"
+      },
+      {
+        "cast_id": 205,
+        "width": 154,
+        "height": 104,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_205.png"
+      },
+      {
+        "cast_id": 206,
+        "width": 156,
+        "height": 126,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_206.png"
+      },
+      {
+        "cast_id": 207,
+        "width": 259,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_207.png"
+      },
+      {
+        "cast_id": 208,
+        "width": 139,
+        "height": 45,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_208.png"
+      },
+      {
+        "cast_id": 209,
+        "width": 77,
+        "height": 44,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_209.png"
+      },
+      {
+        "cast_id": 211,
+        "width": 59,
+        "height": 65,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_211.png"
+      },
+      {
+        "cast_id": 213,
+        "width": 45,
+        "height": 52,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_213.png"
+      },
+      {
+        "cast_id": 222,
+        "width": 94,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_222.png"
+      },
+      {
+        "cast_id": 301,
+        "width": 62,
+        "height": 39,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_301.png"
+      },
+      {
+        "cast_id": 305,
+        "width": 74,
+        "height": 73,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_305.png"
+      },
+      {
+        "cast_id": 316,
+        "width": 92,
+        "height": 48,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_316.png"
+      },
+      {
+        "cast_id": 401,
+        "width": 49,
+        "height": 140,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_401.png"
+      },
+      {
+        "cast_id": 402,
+        "width": 48,
+        "height": 185,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_402.png"
+      },
+      {
+        "cast_id": 416,
+        "width": 76,
+        "height": 48,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_416.png"
+      },
+      {
+        "cast_id": 417,
+        "width": 96,
+        "height": 82,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_417.png"
+      },
+      {
+        "cast_id": 418,
+        "width": 96,
+        "height": 81,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_418.png"
+      },
+      {
+        "cast_id": 419,
+        "width": 96,
+        "height": 104,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_419.png"
+      },
+      {
+        "cast_id": 420,
+        "width": 95,
+        "height": 89,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_420.png"
+      },
+      {
+        "cast_id": 421,
+        "width": 96,
+        "height": 106,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_421.png"
+      },
+      {
+        "cast_id": 422,
+        "width": 96,
+        "height": 107,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_422.png"
+      },
+      {
+        "cast_id": 424,
+        "width": 144,
+        "height": 112,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_424.png"
+      },
+      {
+        "cast_id": 425,
+        "width": 134,
+        "height": 67,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_425.png"
+      },
+      {
+        "cast_id": 427,
+        "width": 132,
+        "height": 44,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_427.png"
+      },
+      {
+        "cast_id": 428,
+        "width": 110,
+        "height": 78,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_428.png"
+      },
+      {
+        "cast_id": 430,
+        "width": 110,
+        "height": 78,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_430.png"
+      },
+      {
+        "cast_id": 431,
+        "width": 94,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_431.png"
+      },
+      {
+        "cast_id": 433,
+        "width": 81,
+        "height": 85,
+        "depth": 32776,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_433.png"
+      },
+      {
+        "cast_id": 440,
+        "width": 48,
+        "height": 144,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_440.png"
+      },
+      {
+        "cast_id": 445,
+        "width": 64,
+        "height": 144,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_445.png"
+      },
+      {
+        "cast_id": 446,
+        "width": 144,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_446.png"
+      },
+      {
+        "cast_id": 452,
+        "width": 145,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_452.png"
+      },
+      {
+        "cast_id": 458,
+        "width": 123,
+        "height": 88,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-obst/cast_458.png"
+      }
+    ],
+    "rac-paths.cct": [
+      {
+        "cast_id": 22,
+        "width": 144,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_22.png"
+      },
+      {
+        "cast_id": 25,
+        "width": 129,
+        "height": 40,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_25.png"
+      },
+      {
+        "cast_id": 26,
+        "width": 88,
+        "height": 40,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_26.png"
+      },
+      {
+        "cast_id": 27,
+        "width": 129,
+        "height": 40,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_27.png"
+      },
+      {
+        "cast_id": 29,
+        "width": 48,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_29.png"
+      },
+      {
+        "cast_id": 35,
+        "width": 147,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_35.png"
+      },
+      {
+        "cast_id": 37,
+        "width": 90,
+        "height": 49,
+        "depth": 32,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_37.png"
+      },
+      {
+        "cast_id": 41,
+        "width": 49,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_41.png"
+      },
+      {
+        "cast_id": 42,
+        "width": 44,
+        "height": 42,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_42.png"
+      },
+      {
+        "cast_id": 43,
+        "width": 47,
+        "height": 147,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_43.png"
+      },
+      {
+        "cast_id": 50,
+        "width": 48,
+        "height": 144,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_50.png"
+      },
+      {
+        "cast_id": 52,
+        "width": 49,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_52.png"
+      },
+      {
+        "cast_id": 53,
+        "width": 43,
+        "height": 40,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_53.png"
+      },
+      {
+        "cast_id": 69,
+        "width": 49,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_69.png"
+      },
+      {
+        "cast_id": 82,
+        "width": 51,
+        "height": 153,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_82.png"
+      },
+      {
+        "cast_id": 83,
+        "width": 60,
+        "height": 52,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_83.png"
+      },
+      {
+        "cast_id": 84,
+        "width": 50,
+        "height": 54,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_84.png"
+      },
+      {
+        "cast_id": 91,
+        "width": 146,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_91.png"
+      },
+      {
+        "cast_id": 92,
+        "width": 42,
+        "height": 42,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_92.png"
+      },
+      {
+        "cast_id": 93,
+        "width": 48,
+        "height": 48,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_93.png"
+      },
+      {
+        "cast_id": 94,
+        "width": 48,
+        "height": 145,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_94.png"
+      },
+      {
+        "cast_id": 95,
+        "width": 44,
+        "height": 43,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_95.png"
+      },
+      {
+        "cast_id": 96,
+        "width": 166,
+        "height": 50,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_96.png"
+      },
+      {
+        "cast_id": 97,
+        "width": 42,
+        "height": 43,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_97.png"
+      },
+      {
+        "cast_id": 98,
+        "width": 46,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_98.png"
+      },
+      {
+        "cast_id": 99,
+        "width": 45,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_99.png"
+      },
+      {
+        "cast_id": 105,
+        "width": 46,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-paths/cast_105.png"
+      }
+    ],
+    "rac-plat.cct": [
+      {
+        "cast_id": 138,
+        "width": 144,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_138.png"
+      },
+      {
+        "cast_id": 163,
+        "width": 48,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_163.png"
+      },
+      {
+        "cast_id": 164,
+        "width": 140,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_164.png"
+      },
+      {
+        "cast_id": 165,
+        "width": 145,
+        "height": 47,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_165.png"
+      },
+      {
+        "cast_id": 169,
+        "width": 136,
+        "height": 49,
+        "depth": 36896,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_169.png"
+      },
+      {
+        "cast_id": 171,
+        "width": 44,
+        "height": 49,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_171.png"
+      },
+      {
+        "cast_id": 172,
+        "width": 96,
+        "height": 49,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_172.png"
+      },
+      {
+        "cast_id": 173,
+        "width": 144,
+        "height": 43,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_173.png"
+      },
+      {
+        "cast_id": 180,
+        "width": 160,
+        "height": 54,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_180.png"
+      },
+      {
+        "cast_id": 181,
+        "width": 160,
+        "height": 54,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_181.png"
+      },
+      {
+        "cast_id": 182,
+        "width": 143,
+        "height": 46,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_182.png"
+      },
+      {
+        "cast_id": 183,
+        "width": 161,
+        "height": 54,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_183.png"
+      },
+      {
+        "cast_id": 184,
+        "width": 129,
+        "height": 40,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_184.png"
+      },
+      {
+        "cast_id": 185,
+        "width": 88,
+        "height": 40,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_185.png"
+      },
+      {
+        "cast_id": 189,
+        "width": 160,
+        "height": 54,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_189.png"
+      },
+      {
+        "cast_id": 191,
+        "width": 160,
+        "height": 63,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_191.png"
+      },
+      {
+        "cast_id": 192,
+        "width": 43,
+        "height": 40,
+        "depth": 16,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_192.png"
+      },
+      {
+        "cast_id": 193,
+        "width": 160,
+        "height": 54,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_193.png"
+      },
+      {
+        "cast_id": 194,
+        "width": 160,
+        "height": 54,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_194.png"
+      },
+      {
+        "cast_id": 201,
+        "width": 160,
+        "height": 54,
+        "depth": 8,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_201.png"
+      },
+      {
+        "cast_id": 202,
+        "width": 93,
+        "height": 48,
+        "depth": 36896,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_202.png"
+      },
+      {
+        "cast_id": 203,
+        "width": 150,
+        "height": 50,
+        "depth": 4128,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_203.png"
+      },
+      {
+        "cast_id": 204,
+        "width": 68,
+        "height": 50,
+        "depth": 4128,
+        "has_alfa": false,
+        "file": "generated/sprites/rac-plat/cast_204.png"
+      }
+    ]
+  },
+  "total_sprites": 380
+}

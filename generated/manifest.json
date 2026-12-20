@@ -2,7 +2,7 @@
   "archives": {
     "rac-art.cct": {
       "abmp_entries": 100,
-      "ils_extracted": 53,
+      "decoded_chunks": 99,
       "tags": {
         "ALFA": 1,
         "BITD": 6,
@@ -23,7 +23,7 @@
     },
     "rac-bonus.cct": {
       "abmp_entries": 24,
-      "ils_extracted": 14,
+      "decoded_chunks": 23,
       "tags": {
         "BITD": 3,
         "CAS*": 1,
@@ -40,7 +40,7 @@
     },
     "rac-code.cct": {
       "abmp_entries": 139,
-      "ils_extracted": 130,
+      "decoded_chunks": 138,
       "tags": {
         "CAS*": 1,
         "CASt": 65,
@@ -58,7 +58,7 @@
     },
     "rac-enem.cct": {
       "abmp_entries": 480,
-      "ils_extracted": 243,
+      "decoded_chunks": 479,
       "tags": {
         "BITD": 230,
         "CAS*": 1,
@@ -76,7 +76,7 @@
     },
     "rac-obst.cct": {
       "abmp_entries": 192,
-      "ils_extracted": 98,
+      "decoded_chunks": 191,
       "tags": {
         "BITD": 91,
         "CAS*": 1,
@@ -93,7 +93,7 @@
     },
     "rac-paths.cct": {
       "abmp_entries": 64,
-      "ils_extracted": 34,
+      "decoded_chunks": 63,
       "tags": {
         "BITD": 27,
         "CAS*": 1,
@@ -110,7 +110,7 @@
     },
     "rac-plat.cct": {
       "abmp_entries": 54,
-      "ils_extracted": 29,
+      "decoded_chunks": 53,
       "tags": {
         "BITD": 23,
         "CAS*": 1,
@@ -126,7 +126,7 @@
     },
     "rac-snd.cct": {
       "abmp_entries": 703,
-      "ils_extracted": 277,
+      "decoded_chunks": 702,
       "tags": {
         "CAS*": 1,
         "CASt": 269,
@@ -146,7 +146,7 @@
     },
     "rac-world.cct": {
       "abmp_entries": 131,
-      "ils_extracted": 68,
+      "decoded_chunks": 130,
       "tags": {
         "CAS*": 1,
         "CASt": 61,
@@ -163,7 +163,7 @@
     },
     "varmintz.dcr": {
       "abmp_entries": 15,
-      "ils_extracted": 12,
+      "decoded_chunks": 14,
       "tags": {
         "Cinf": 1,
         "DRCF": 1,
@@ -184,7 +184,7 @@
     },
     "vmz-online.cct": {
       "abmp_entries": 19,
-      "ils_extracted": 16,
+      "decoded_chunks": 18,
       "tags": {
         "CAS*": 1,
         "CASt": 5,
@@ -202,8 +202,13 @@
     }
   },
   "totals": {
+    "symbols": 1190,
     "scripts": 58,
     "handlers": 402,
-    "symbols": 1190
+    "literals": 1366,
+    "bytecode_bytes": 66212,
+    "instructions": 32125,
+    "unique_opcodes": 71,
+    "worlds_extracted": 61
   }
 }
