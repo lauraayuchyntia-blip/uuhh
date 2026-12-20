@@ -25,12 +25,12 @@ public:
 private:
     bool initialized_ = false;
 #ifdef __ANDROID__
-    void* engineObj_ = nullptr;
-    void* engineItf_ = nullptr;
-    void* mixObj_ = nullptr;
-    void* playerObj_ = nullptr;
-    void* playerPlay_ = nullptr;
-    void* playerQueue_ = nullptr;
+    const void* engineObj_ = nullptr;
+    const void* engineItf_ = nullptr;
+    const void* mixObj_ = nullptr;
+    const void* playerObj_ = nullptr;
+    const void* playerPlay_ = nullptr;
+    const void* playerQueue_ = nullptr;
 #endif
 };
 
