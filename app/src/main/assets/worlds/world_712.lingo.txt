@@ -1,0 +1,1 @@
+[#worldName: "Empty", #environment: 1, #world: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], #pathList: [], #bonusList: [], #enemyList: [], #obstList: []]

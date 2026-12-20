@@ -2,6 +2,7 @@
 #include "generated/lingo_symbols.h"
 #include "generated/varmintz_bytecode.h"
 #include "generated/score_timeline.h"
+#include "generated/varmintz_aot.h"
 
 #include <algorithm>
 #include <cctype>
@@ -12,81 +13,6 @@
 namespace varmintz {
 
 namespace {
-constexpr std::uint8_t kOpRet = 0x01;
-constexpr std::uint8_t kOpPushZero = 0x03;
-constexpr std::uint8_t kOpMul = 0x04;
-constexpr std::uint8_t kOpAdd = 0x05;
-constexpr std::uint8_t kOpSub = 0x06;
-constexpr std::uint8_t kOpDiv = 0x07;
-constexpr std::uint8_t kOpMod = 0x08;
-constexpr std::uint8_t kOpInv = 0x09;
-constexpr std::uint8_t kOpJoinStr = 0x0a;
-constexpr std::uint8_t kOpJoinPadStr = 0x0b;
-constexpr std::uint8_t kOpLt = 0x0c;
-constexpr std::uint8_t kOpLtEq = 0x0d;
-constexpr std::uint8_t kOpNtEq = 0x0e;
-constexpr std::uint8_t kOpEq = 0x0f;
-constexpr std::uint8_t kOpGt = 0x10;
-constexpr std::uint8_t kOpGtEq = 0x11;
-constexpr std::uint8_t kOpAnd = 0x12;
-constexpr std::uint8_t kOpOr = 0x13;
-constexpr std::uint8_t kOpNot = 0x14;
-constexpr std::uint8_t kOpContainsStr = 0x15;
-constexpr std::uint8_t kOpContains0Str = 0x17;
-constexpr std::uint8_t kOpOntoSpr = 0x19;
-constexpr std::uint8_t kOpNewList = 0x1e;
-constexpr std::uint8_t kOpNewPropList = 0x1f;
-
-constexpr std::uint8_t kOpPushInt8 = 0x41;
-constexpr std::uint8_t kOpPushArgListNoRet = 0x42;
-constexpr std::uint8_t kOpPushArgList = 0x43;
-constexpr std::uint8_t kOpPushCons = 0x44;
-constexpr std::uint8_t kOpPushSymb = 0x45;
-constexpr std::uint8_t kOpGetGlobal = 0x49;
-constexpr std::uint8_t kOpGetProp = 0x4a;
-constexpr std::uint8_t kOpGetParam = 0x4b;
-constexpr std::uint8_t kOpGetLocal = 0x4c;
-constexpr std::uint8_t kOpSetGlobal = 0x4f;
-constexpr std::uint8_t kOpSetProp = 0x50;
-constexpr std::uint8_t kOpSetParam = 0x51;
-constexpr std::uint8_t kOpSetLocal = 0x52;
-constexpr std::uint8_t kOpJmp = 0x54;
-constexpr std::uint8_t kOpLocalCall = 0x56;
-constexpr std::uint8_t kOpExtCall = 0x57;
-constexpr std::uint8_t kOpGetMovieInfo = 0x59;
-constexpr std::uint8_t kOpPut = 0x5a;
-constexpr std::uint8_t kOpGet = 0x5c;
-constexpr std::uint8_t kOpSet = 0x5d;
-constexpr std::uint8_t kOpGetMovieProp = 0x5f;
-constexpr std::uint8_t kOpSetMovieProp = 0x60;
-constexpr std::uint8_t kOpGetObjProp = 0x61;
-constexpr std::uint8_t kOpSetObjProp = 0x62;
-constexpr std::uint8_t kOpGetChunk = 0x64;
-constexpr std::uint8_t kOpPeek = 0x65;
-constexpr std::uint8_t kOpPop = 0x66;
-constexpr std::uint8_t kOpObjCall = 0x67;
-constexpr std::uint8_t kOpGetChainedProp = 0x70;
-
-constexpr std::uint8_t kOpPushInt16 = 0x85;
-constexpr std::uint8_t kOpGetGlobal2 = 0x89;
-constexpr std::uint8_t kOpGetProp2 = 0x8a;
-constexpr std::uint8_t kOpSetGlobal2 = 0x8f;
-constexpr std::uint8_t kOpSetProp2 = 0x90;
-constexpr std::uint8_t kOpJmp2 = 0x93;
-constexpr std::uint8_t kOpEndRepeat = 0x94;
-constexpr std::uint8_t kOpJmpIfZ = 0x95;
-constexpr std::uint8_t kOpExtCall2 = 0x97;
-constexpr std::uint8_t kOpGetMovieProp2 = 0x9f;
-constexpr std::uint8_t kOpSetMovieProp2 = 0xa0;
-constexpr std::uint8_t kOpGetObjProp2 = 0xa1;
-constexpr std::uint8_t kOpSetObjProp2 = 0xa2;
-constexpr std::uint8_t kOpSwap = 0xa6;
-constexpr std::uint8_t kOpObjCall2 = 0xa7;
-constexpr std::uint8_t kOpPushFloat32 = 0xae;
-
-constexpr std::uint8_t kOpPushCons4 = 0xef;
-constexpr std::uint8_t kOpPushInt32 = 0xf1;
-
 bool eqIC(const char* a, const char* b) {
     if (!a || !b) return false;
     while (*a && *b) {
@@ -111,13 +37,18 @@ void LingoVm::init() {
     properties_.clear();
     prefs_.clear();
     flashVars_.clear();
+    flashLabels_.clear();
+    flashTellTarget_ = 1;
     actorList_ = std::make_shared<LingoList>();
     sprites_.assign(kMaxSprites, SpriteSlot{});
     elapsedMs_ = 0u;
     callDepth_ = 0;
+    currentSpriteNum_ = 0;
+    lastKeyCode_ = 0;
+    lastClickOn_ = 0;
 
     stats_.symbolsLoaded = gen::kSymbolCount;
-    stats_.handlersLoaded = gen::kHandlerCount;
+    stats_.handlersLoaded = aot::kAotHandlerCount;
     stats_.literalsLoaded = gen::kLiteralCount;
     stats_.bytecodeBytes = gen::kBytecodeBlobSize;
     stats_.currentFrame = 8;
@@ -127,32 +58,53 @@ void LingoVm::init() {
     stats_.handlersDispatched = 0;
     stats_.unresolvedCalls = 0;
 
-    // Seed background stage + VWSC initial channels mapped to extracted sprites.
-    sprites_[0] = {0, 0.0f, 0.0f, 640.0f, 480.0f, 18, 22, 28, 255, 0, -100, 0, false, true, "stage"};
-    for (std::size_t i = 0; i < gen::kScoreKeyCount; ++i) {
-        const auto& ch = gen::kScoreKeys[i];
-        if (ch.channel < kMaxSprites) {
-            sprites_[ch.channel] = {
-                ch.castId,
-                static_cast<float>(ch.posX),
-                static_cast<float>(ch.posY),
-                64.0f, 64.0f,
-                255, 255, 255, 255,
-                ch.ink,
-                static_cast<std::int32_t>(ch.channel),
-                0,
-                false,
-                true,
-                "score_" + std::to_string(ch.channel)
-            };
-        }
-    }
+    // Seed stage + real VWSC score channels for initial frame (8 = Main).
+    applyScoreFrame(8);
 
     dispatchNamed("prepareMovie");
+    dispatchAllNamed("beginSprite");
+}
+
+void LingoVm::applyScoreFrame(std::uint32_t frame) {
+    // Choose the latest decoded score snapshot <= frame (8, 13, or 15).
+    std::uint16_t snapFrame = 8;
+    for (std::size_t i = 0; i < gen::kScoreKeyCount; ++i) {
+        if (gen::kScoreKeys[i].frame <= frame && gen::kScoreKeys[i].frame >= snapFrame) {
+            snapFrame = gen::kScoreKeys[i].frame;
+        }
+    }
+    // Preserve puppeted sprites; reset non-puppet channels to the score snapshot.
+    sprites_[0] = {0, 0.0f, 0.0f, 640.0f, 480.0f, 18, 22, 28, 255, 0, -100, 0, false, false, true, "stage"};
+    for (int i = 1; i < kMaxSprites; ++i) {
+        if (!sprites_[i].puppet) sprites_[i] = SpriteSlot{};
+    }
+    for (std::size_t i = 0; i < gen::kScoreKeyCount; ++i) {
+        const auto& ch = gen::kScoreKeys[i];
+        if (ch.frame != snapFrame || ch.channel == 0 || ch.channel >= kMaxSprites) continue;
+        if (sprites_[ch.channel].puppet) continue;
+        float w = static_cast<float>(ch.width);
+        float h = static_cast<float>(ch.height);
+        float x = static_cast<float>(ch.posX) - w * 0.5f;
+        float y = static_cast<float>(ch.posY) - h * 0.5f;
+        sprites_[ch.channel] = {
+            ch.castId,
+            x, y, w, h,
+            255, 255, 255, 255,
+            ch.ink,
+            static_cast<std::int32_t>(ch.channel),
+            0,
+            false,
+            false,
+            true,
+            "cast" + std::to_string(ch.castLib) + "_" + std::to_string(ch.castId)
+        };
+    }
 }
 
 void LingoVm::goToFrame(std::uint32_t frame) {
-    stats_.currentFrame = frame;
+    std::uint32_t clamped = std::clamp<std::uint32_t>(frame, 1u, gen::kScoreFrameCount);
+    stats_.currentFrame = clamped;
+    applyScoreFrame(clamped);
     dispatchNamed("exitFrame");
     dispatchNamed("enterFrame");
 }
@@ -168,11 +120,40 @@ bool LingoVm::goToLabel(const char* label) {
     return false;
 }
 
+const std::string& LingoVm::flashLabel(int channel) const {
+    static const std::string kEmpty;
+    auto it = flashLabels_.find(channel);
+    return (it != flashLabels_.end()) ? it->second : kEmpty;
+}
+
+std::string LingoVm::flashVar(const char* key) const {
+    if (!key) return "";
+    std::string k = key;
+    while (!k.empty() && (k[0] == '/' || k[0] == ':')) k.erase(0, 1);
+    auto it = flashVars_.find(k);
+    if (it != flashVars_.end()) return toString(it->second);
+    for (const auto& [fk, fv] : flashVars_) {
+        if (eqIC(fk.c_str(), k.c_str())) return toString(fv);
+    }
+    return "";
+}
+
 const char* LingoVm::currentFrameLabel() const {
     const char* best = "";
     for (std::size_t i = 0; i < gen::kScoreLabelCount; ++i) {
-        if (gen::kScoreLabels[i].frame <= stats_.currentFrame) {
-            best = gen::kScoreLabels[i].name;
+        if (gen::kScoreLabels[i].frame <= stats_.currentFrame) best = gen::kScoreLabels[i].name;
+    }
+    return best;
+}
+
+int LingoVm::hitTestSprite(float stageX, float stageY) const {
+    int best = 0;
+    std::int32_t bestZ = -2147483647;
+    for (int i = 1; i < kMaxSprites; ++i) {
+        const auto& s = sprites_[i];
+        if (!s.visible) continue;
+        if (stageX >= s.x && stageX <= s.x + s.w && stageY >= s.y && stageY <= s.y + s.h) {
+            if (s.locZ >= bestZ) { bestZ = s.locZ; best = i; }
         }
     }
     return best;
@@ -184,15 +165,6 @@ void LingoVm::stepFrame(float dtSeconds) {
     float dt = std::clamp(dtSeconds, 0.004f, 0.05f);
     elapsedMs_ += static_cast<std::uint32_t>(dt * 1000.0f);
 
-    float speed = 190.0f * dt;
-    if (keyLeft_)  sprites_[1].x -= speed;
-    if (keyRight_) sprites_[1].x += speed;
-    if (keyUp_)    sprites_[1].y -= speed;
-    if (keyDown_)  sprites_[1].y += speed;
-    sprites_[1].x = std::clamp(sprites_[1].x, 0.0f, kStageWidth - sprites_[1].w);
-    sprites_[1].y = std::clamp(sprites_[1].y, 0.0f, kStageHeight - sprites_[1].h);
-
-    // Execute stepFrame on active actors in actorList.
     if (actorList_ && !actorList_->items.empty()) {
         std::uint16_t stepSym = findSymbolId("stepFrame");
         auto snapshot = actorList_->items;
@@ -203,14 +175,14 @@ void LingoVm::stepFrame(float dtSeconds) {
         }
     }
 
-    if ((stats_.ticks % 4u) == 0u) {
-        dispatchNamed("exitFrame");
-    }
+    if ((stats_.ticks % 4u) == 0u) dispatchAllNamed("exitFrame");
 }
 
 void LingoVm::onPointerDown(float stageX, float stageY) {
     mouseX_ = std::clamp(stageX, 0.0f, static_cast<float>(kStageWidth));
     mouseY_ = std::clamp(stageY, 0.0f, static_cast<float>(kStageHeight));
+    lastClickOn_ = hitTestSprite(mouseX_, mouseY_);
+    currentSpriteNum_ = lastClickOn_;
     dispatchNamed("mouseDown");
 }
 
@@ -222,10 +194,12 @@ void LingoVm::onPointerMove(float stageX, float stageY) {
 void LingoVm::onPointerUp(float stageX, float stageY) {
     mouseX_ = std::clamp(stageX, 0.0f, static_cast<float>(kStageWidth));
     mouseY_ = std::clamp(stageY, 0.0f, static_cast<float>(kStageHeight));
+    currentSpriteNum_ = hitTestSprite(mouseX_, mouseY_);
     dispatchNamed("mouseUp");
 }
 
 void LingoVm::onKeyEvent(int keyCode, bool down) {
+    lastKeyCode_ = keyCode;
     switch (keyCode) {
         case 19: keyUp_ = down; break;
         case 20: keyDown_ = down; break;
@@ -251,9 +225,7 @@ LingoValue LingoVm::pop() {
 }
 
 void LingoVm::push(LingoValue v) {
-    if (stack_.size() < 4096) {
-        stack_.push_back(std::move(v));
-    }
+    if (stack_.size() < 4096) stack_.push_back(std::move(v));
 }
 
 std::string LingoVm::toString(const LingoValue& v) const {
@@ -272,9 +244,7 @@ std::string LingoVm::toString(const LingoValue& v) const {
     return "<obj>";
 }
 
-std::string LingoVm::keyString(const LingoValue& v) const {
-    return toLowerCopy(toString(v));
-}
+std::string LingoVm::keyString(const LingoValue& v) const { return toLowerCopy(toString(v)); }
 
 bool LingoVm::valuesEqual(const LingoValue& a, const LingoValue& b) const {
     if (std::holds_alternative<LingoVoid>(a) && std::holds_alternative<LingoVoid>(b)) return true;
@@ -302,6 +272,54 @@ bool LingoVm::dispatchNamed(const char* name) {
     return dispatchHandler(sym);
 }
 
+std::size_t LingoVm::dispatchAllNamed(const char* name) {
+    std::uint16_t sym = findSymbolId(name);
+    if (sym == 0xFFFFu || callDepth_ >= 24) return 0;
+    std::size_t ran = 0;
+    for (std::size_t i = 0; i < aot::kAotHandlerCount; ++i) {
+        const auto& h = aot::kAotHandlers[i];
+        if (h.nameId == sym && h.fn) {
+            auto& inst = scriptInstances_[h.scriptChunkId];
+            if (!inst) {
+                inst = std::make_shared<LingoObject>();
+                inst->scriptChunkId = h.scriptChunkId;
+                // Bind behavior instance to its real Director 8.5 VWSC channel (Frame 15).
+                std::int32_t boundCh = 0;
+                switch (h.scriptChunkId) {
+                    case 401: boundCh = 1; break;   // goUISprNo (rac_UI_44U)
+                    case 351: boundCh = 2; break;   // goBGSprNo (rac_environment25D)
+                    case 353: boundCh = 3; break;   // goCharSprNo (varmintzSTATES_M7)
+                    case 399: boundCh = 4; break;   // goGhostSprNo
+                    case 383: boundCh = 5; break;   // goLevelSprNo (vermitz_levelscreens10K)
+                    case 369: boundCh = 6; break;   // goScoreSprite (InGame_scorestuff2F)
+                    case 354: boundCh = 11; break;  // giMouseSprite (mouse_arrows)
+                    case 371: boundCh = 12; break;  // giTimerSprNo (rac_bonusTimer4B)
+                    case 397: boundCh = 13; break;  // goFreeDudeOverlay (levelup2H)
+                    case 350: boundCh = 14; break;  // goBonusOverlay (Bonus_anims_H1)
+                    case 349: boundCh = 15; break;  // giPauseSprite (freetrial)
+                    case 368: boundCh = 16; break;  // goIntSprNo
+                    case 370: boundCh = 17; break;  // goStatsSprite
+                    case 367: boundCh = 540; break; // goTipSprNo (RAC_Gametips7H)
+                    default: break;
+                }
+                if (boundCh > 0) inst->props["spriteNum"] = boundCh;
+            }
+            ++stats_.handlersDispatched;
+            if (traceCb_) {
+                traceCb_(std::string(callDepth_ * 2, ' ') + "-> AOT* " + name +
+                         " (script " + std::to_string(h.scriptChunkId) + ")");
+            }
+            ++callDepth_;
+            std::vector<LingoValue> locals(48, LingoVoid{});
+            std::vector<LingoValue> args = {inst};
+            h.fn(*this, locals, args, inst.get(), nullptr);
+            --callDepth_;
+            ++ran;
+        }
+    }
+    return ran;
+}
+
 LingoValue LingoVm::readLiteral(std::uint16_t scriptChunkId, std::uint32_t litIdx) const {
     for (std::size_t i = 0; i < gen::kScriptLitRangeCount; ++i) {
         const auto& r = gen::kScriptLitRanges[i];
@@ -318,19 +336,77 @@ LingoValue LingoVm::readLiteral(std::uint16_t scriptChunkId, std::uint32_t litId
     return LingoVoid{};
 }
 
+bool LingoVm::dispatchHandler(std::uint16_t symbolId,
+                              const std::vector<LingoValue>& args,
+                              std::uint16_t preferScript,
+                              LingoObject* selfObj,
+                              LingoValue* outRet) {
+    if (callDepth_ >= 24) return false;
+    std::size_t matchIdx = aot::kAotHandlerCount;
+    for (std::size_t i = 0; i < aot::kAotHandlerCount; ++i) {
+        const auto& h = aot::kAotHandlers[i];
+        if (h.nameId == symbolId && h.fn) {
+            if (preferScript != 0 && h.scriptChunkId == preferScript) { matchIdx = i; break; }
+            if (matchIdx == aot::kAotHandlerCount) matchIdx = i;
+        }
+    }
+    if (matchIdx == aot::kAotHandlerCount) return false;
+    const auto& h = aot::kAotHandlers[matchIdx];
+    ++stats_.handlersDispatched;
+    if (traceCb_) {
+        traceCb_(std::string(callDepth_ * 2, ' ') + "-> AOT " + gen::symbolName(symbolId) +
+                 " (script " + std::to_string(h.scriptChunkId) + ")");
+    }
+    ++callDepth_;
+    std::vector<LingoValue> locals(48, LingoVoid{});
+    h.fn(*this, locals, args, selfObj, outRet);
+    --callDepth_;
+    return true;
+}
+
+bool LingoVm::dispatchLocalAot(std::uint16_t scriptChunkId,
+                               std::uint32_t localIdx,
+                               const std::vector<LingoValue>& args,
+                               LingoObject* selfObj,
+                               LingoValue* outRet) {
+    if (callDepth_ >= 24) return false;
+    for (std::size_t i = 0; i < aot::kAotHandlerCount; ++i) {
+        const auto& h = aot::kAotHandlers[i];
+        if (h.scriptChunkId == scriptChunkId && h.localIndex == localIdx && h.fn) {
+            ++stats_.handlersDispatched;
+            if (traceCb_) {
+                traceCb_(std::string(callDepth_ * 2, ' ') + "-> AOT local#" +
+                         std::to_string(localIdx) + " " + gen::symbolName(h.nameId) +
+                         " (script " + std::to_string(scriptChunkId) + ")");
+            }
+            ++callDepth_;
+            std::vector<LingoValue> locals(48, LingoVoid{});
+            h.fn(*this, locals, args, selfObj, outRet);
+            --callDepth_;
+            return true;
+        }
+    }
+    return false;
+}
+
 bool LingoVm::isBuiltinName(const char* name) const {
     static const char* const kBuiltins[] = {
-        "count", "getAt", "setAt", "getProp", "setProp", "append", "add", "deleteOne",
-        "getPos", "sort", "duplicate", "list", "sprite", "member", "script", "new",
+        "count", "getAt", "setAt", "getProp", "setProp", "getaProp", "setaProp",
+        "findPos", "getPropAt", "deleteAt", "addAt", "duplicate",
+        "append", "add", "deleteOne", "getPos", "sort", "list",
+        "sprite", "puppetSprite", "member", "script", "new", "intersects", "inside",
         "sound", "puppetSound", "SndSFX", "SndSFXStop", "play", "go", "updateStage",
-        "point", "rect", "abs", "integer", "float", "string", "symbol", "value",
-        "charToNum", "numToChar", "length", "voidp", "objectp", "stringp", "listp", "call", "bitAnd", "bitOr",
-        "bitXor", "random", "put", "return", "getPref", "setPref", "baSysFolder",
-        "preloadMember", "flashFrameStop", "flashFramePlay", "setFlashProperty",
-        "getFlashProperty", "setVariable", "getVariable", "tellTarget", "endTellTarget",
-        "sendSprite", "checkReg", "createAndInstallMenus", "sizeWindowFull",
-        "sizeWindowRestore", "doRegDialog", "alert", "forceAlert", "quit", "gotoNetPage",
-        "baReadRegString", "baWriteRegString", "baAdministrator", "baVersion", "initSound"
+        "point", "rect", "abs", "min", "max", "sqrt", "sin", "cos",
+        "integer", "float", "string", "symbol", "value",
+        "charToNum", "numToChar", "offset", "length",
+        "voidp", "objectp", "stringp", "listp", "floatp", "integerp", "symbolp", "call",
+        "bitAnd", "bitOr", "bitXor", "random", "put", "return", "getPref", "setPref",
+        "baSysFolder", "preloadMember", "flashFrameStop", "flashFramePlay",
+        "setFlashProperty", "getFlashProperty", "setVariable", "getVariable",
+        "tellTarget", "endTellTarget", "sendSprite", "checkReg", "createAndInstallMenus",
+        "sizeWindowFull", "sizeWindowRestore", "doRegDialog", "alert", "forceAlert",
+        "quit", "gotoNetPage", "baReadRegString", "baWriteRegString",
+        "baAdministrator", "baVersion", "initSound", "sndmusicstop", "startTimer", "puppetTempo", "SndCheckPlaylist"
     };
     for (const char* b : kBuiltins) {
         if (eqIC(name, b)) return true;
@@ -346,7 +422,6 @@ LingoValue LingoVm::callBuiltin(std::uint16_t symbolId,
     const char* name = gen::symbolName(symbolId);
     if (handled) *handled = true;
 
-    // Collection operations (list & propList, 1-based indexing for LingoList).
     if (eqIC(name, "count") && !args.empty()) {
         if (auto p = std::get_if<std::shared_ptr<LingoList>>(&args[0]); p && *p)
             return static_cast<std::int32_t>((*p)->items.size());
@@ -366,9 +441,7 @@ LingoValue LingoVm::callBuiltin(std::uint16_t symbolId,
             }
             int idx = lingoToInt(args[1]) - 1;
             if (std::holds_alternative<std::int32_t>(args[1]) && idx >= 0 &&
-                static_cast<std::size_t>(idx) < (*p)->entries.size()) {
-                return (*p)->entries[idx].second;
-            }
+                static_cast<std::size_t>(idx) < (*p)->entries.size()) return (*p)->entries[idx].second;
             return LingoVoid{};
         }
         return LingoVoid{};
@@ -392,7 +465,7 @@ LingoValue LingoVm::callBuiltin(std::uint16_t symbolId,
         }
         return LingoVoid{};
     }
-    if (eqIC(name, "getProp") && args.size() >= 2) {
+    if ((eqIC(name, "getProp") || eqIC(name, "getaProp")) && args.size() >= 2) {
         if (auto p = std::get_if<std::shared_ptr<LingoPropList>>(&args[0]); p && *p) {
             for (const auto& kv : (*p)->entries) {
                 if (valuesEqual(kv.first, args[1])) return kv.second;
@@ -400,7 +473,7 @@ LingoValue LingoVm::callBuiltin(std::uint16_t symbolId,
         }
         return LingoVoid{};
     }
-    if (eqIC(name, "setProp") && args.size() >= 3) {
+    if ((eqIC(name, "setProp") || eqIC(name, "setaProp")) && args.size() >= 3) {
         if (auto p = std::get_if<std::shared_ptr<LingoPropList>>(&args[0]); p && *p) {
             for (auto& kv : (*p)->entries) {
                 if (valuesEqual(kv.first, args[1])) { kv.second = args[2]; return args[2]; }
@@ -409,6 +482,57 @@ LingoValue LingoVm::callBuiltin(std::uint16_t symbolId,
             return args[2];
         }
         return LingoVoid{};
+    }
+    if (eqIC(name, "findPos") && args.size() >= 2) {
+        if (auto p = std::get_if<std::shared_ptr<LingoPropList>>(&args[0]); p && *p) {
+            for (std::size_t i = 0; i < (*p)->entries.size(); ++i) {
+                if (valuesEqual((*p)->entries[i].first, args[1])) return static_cast<std::int32_t>(i + 1);
+            }
+        }
+        return LingoVoid{};
+    }
+    if (eqIC(name, "getPropAt") && args.size() >= 2) {
+        if (auto p = std::get_if<std::shared_ptr<LingoPropList>>(&args[0]); p && *p) {
+            int idx = lingoToInt(args[1]) - 1;
+            if (idx >= 0 && static_cast<std::size_t>(idx) < (*p)->entries.size()) return (*p)->entries[idx].first;
+        }
+        return LingoVoid{};
+    }
+    if (eqIC(name, "deleteAt") && args.size() >= 2) {
+        int idx = lingoToInt(args[1]) - 1;
+        if (auto p = std::get_if<std::shared_ptr<LingoList>>(&args[0]); p && *p) {
+            if (idx >= 0 && static_cast<std::size_t>(idx) < (*p)->items.size()) {
+                (*p)->items.erase((*p)->items.begin() + idx);
+                return std::int32_t{1};
+            }
+        } else if (auto pp = std::get_if<std::shared_ptr<LingoPropList>>(&args[0]); pp && *pp) {
+            if (idx >= 0 && static_cast<std::size_t>(idx) < (*pp)->entries.size()) {
+                (*pp)->entries.erase((*pp)->entries.begin() + idx);
+                return std::int32_t{1};
+            }
+        }
+        return std::int32_t{0};
+    }
+    if (eqIC(name, "addAt") && args.size() >= 3) {
+        if (auto p = std::get_if<std::shared_ptr<LingoList>>(&args[0]); p && *p) {
+            int idx = std::clamp(lingoToInt(args[1]) - 1, 0, static_cast<int>((*p)->items.size()));
+            (*p)->items.insert((*p)->items.begin() + idx, args[2]);
+            return static_cast<std::int32_t>((*p)->items.size());
+        }
+        return LingoVoid{};
+    }
+    if (eqIC(name, "duplicate") && !args.empty()) {
+        if (auto p = std::get_if<std::shared_ptr<LingoList>>(&args[0]); p && *p) {
+            auto copy = std::make_shared<LingoList>();
+            copy->items = (*p)->items;
+            return copy;
+        }
+        if (auto p = std::get_if<std::shared_ptr<LingoPropList>>(&args[0]); p && *p) {
+            auto copy = std::make_shared<LingoPropList>();
+            copy->entries = (*p)->entries;
+            return copy;
+        }
+        return args[0];
     }
     if ((eqIC(name, "append") || eqIC(name, "add")) && args.size() >= 2) {
         if (auto p = std::get_if<std::shared_ptr<LingoList>>(&args[0]); p && *p) {
@@ -446,10 +570,31 @@ LingoValue LingoVm::callBuiltin(std::uint16_t symbolId,
         lst->items = args;
         return lst;
     }
-
-    // Core Director object constructors & refs.
-    if (eqIC(name, "sprite") && !args.empty()) {
-        return LingoSpriteRef{lingoToInt(args[0])};
+    if (eqIC(name, "sprite") && !args.empty()) return LingoSpriteRef{lingoToInt(args[0])};
+    if (eqIC(name, "puppetSprite") && !args.empty()) {
+        int ch = lingoToInt(args[0]);
+        if (ch >= 0 && ch < kMaxSprites) sprites_[ch].puppet = (args.size() < 2) ? true : lingoTruthy(args[1]);
+        return std::int32_t{1};
+    }
+    if (eqIC(name, "intersects") && args.size() >= 2) {
+        int a = lingoToInt(args[0]), b = lingoToInt(args[1]);
+        if (a >= 0 && a < kMaxSprites && b >= 0 && b < kMaxSprites) {
+            const auto& sa = sprites_[a];
+            const auto& sb = sprites_[b];
+            bool hit = sa.visible && sb.visible &&
+                       sa.x < sb.x + sb.w && sa.x + sa.w > sb.x &&
+                       sa.y < sb.y + sb.h && sa.y + sa.h > sb.y;
+            return std::int32_t{hit ? 1 : 0};
+        }
+        return std::int32_t{0};
+    }
+    if (eqIC(name, "inside") && args.size() >= 2) {
+        if (auto pt = std::get_if<LingoPoint>(&args[0])) {
+            if (auto r = std::get_if<LingoRect>(&args[1])) {
+                return std::int32_t{pt->x >= r->left && pt->x <= r->right && pt->y >= r->top && pt->y <= r->bottom ? 1 : 0};
+            }
+        }
+        return std::int32_t{0};
     }
     if (eqIC(name, "member") && !args.empty()) {
         LingoMemberRef mr;
@@ -459,17 +604,13 @@ LingoValue LingoVm::callBuiltin(std::uint16_t symbolId,
     }
     if (eqIC(name, "script") && !args.empty()) {
         LingoScriptRef sr;
-        if (auto s = std::get_if<std::string>(&args[0])) {
-            sr.scriptName = *s;
-            sr.scriptChunkId = currentScript;
-        } else {
-            sr.scriptChunkId = static_cast<std::uint16_t>(lingoToInt(args[0]));
-        }
+        if (auto s = std::get_if<std::string>(&args[0])) { sr.scriptName = *s; sr.scriptChunkId = currentScript; }
+        else sr.scriptChunkId = static_cast<std::uint16_t>(lingoToInt(args[0]));
         return sr;
     }
     if (eqIC(name, "new") && !args.empty()) {
+        auto obj = std::make_shared<LingoObject>();
         if (auto sr = std::get_if<LingoScriptRef>(&args[0])) {
-            auto obj = std::make_shared<LingoObject>();
             obj->scriptChunkId = sr->scriptChunkId ? sr->scriptChunkId : currentScript;
             std::uint16_t newSym = findSymbolId("new");
             if (newSym != 0xFFFFu) {
@@ -479,36 +620,42 @@ LingoValue LingoVm::callBuiltin(std::uint16_t symbolId,
                 LingoValue ret = obj;
                 dispatchHandler(newSym, ctorArgs, obj->scriptChunkId, obj.get(), &ret);
             }
-            return obj;
+        } else {
+            obj->scriptChunkId = currentScript;
         }
-        auto obj = std::make_shared<LingoObject>();
-        obj->scriptChunkId = currentScript;
         return obj;
     }
-
-    // Audio.
     if (eqIC(name, "sound") || eqIC(name, "puppetSound") || eqIC(name, "SndSFX") || eqIC(name, "play")) {
         std::uint16_t idx = (!args.empty()) ? static_cast<std::uint16_t>(std::max(0, lingoToInt(args[0]))) : 0;
         if (soundCb_) soundCb_(idx);
         return std::int32_t{1};
     }
-    if (eqIC(name, "SndSFXStop")) return std::int32_t{1};
+    if (eqIC(name, "SndSFXStop") || eqIC(name, "sndmusicstop") || eqIC(name, "SndCheckPlaylist")) {
+        return std::int32_t{0};
+    }
+    if (eqIC(name, "startTimer")) {
+        timerStartTicks_ = stats_.ticks;
+        return std::int32_t{1};
+    }
+    if (eqIC(name, "puppetTempo")) {
+        if (!args.empty()) puppetTempo_ = std::max(1, lingoToInt(args[0]));
+        return puppetTempo_;
+    }
     if (eqIC(name, "baVersion")) return std::string("3.0");
-
-    // Navigation & stage.
     if (eqIC(name, "go") && !args.empty()) {
         if (auto s = std::get_if<std::string>(&args[0])) goToLabel(s->c_str());
         else goToFrame(static_cast<std::uint32_t>(std::max(1, lingoToInt(args[0]))));
         return std::int32_t{1};
     }
     if (eqIC(name, "updateStage") || eqIC(name, "preloadMember")) return std::int32_t{1};
-
-    // Math, strings, types.
-    if (eqIC(name, "point") && args.size() >= 2)
-        return LingoPoint{lingoToInt(args[0]), lingoToInt(args[1])};
-    if (eqIC(name, "rect") && args.size() >= 4)
-        return LingoRect{lingoToInt(args[0]), lingoToInt(args[1]), lingoToInt(args[2]), lingoToInt(args[3])};
+    if (eqIC(name, "point") && args.size() >= 2) return LingoPoint{lingoToInt(args[0]), lingoToInt(args[1])};
+    if (eqIC(name, "rect") && args.size() >= 4) return LingoRect{lingoToInt(args[0]), lingoToInt(args[1]), lingoToInt(args[2]), lingoToInt(args[3])};
     if (eqIC(name, "abs") && !args.empty()) return std::abs(lingoToInt(args[0]));
+    if (eqIC(name, "min") && args.size() >= 2) return std::min(lingoToDouble(args[0]), lingoToDouble(args[1]));
+    if (eqIC(name, "max") && args.size() >= 2) return std::max(lingoToDouble(args[0]), lingoToDouble(args[1]));
+    if (eqIC(name, "sqrt") && !args.empty()) return std::sqrt(std::max(0.0, lingoToDouble(args[0])));
+    if (eqIC(name, "sin") && !args.empty()) return std::sin(lingoToDouble(args[0]));
+    if (eqIC(name, "cos") && !args.empty()) return std::cos(lingoToDouble(args[0]));
     if (eqIC(name, "integer") && !args.empty()) return lingoToInt(args[0]);
     if (eqIC(name, "float") && !args.empty()) return lingoToDouble(args[0]);
     if (eqIC(name, "string") && !args.empty()) return toString(args[0]);
@@ -527,35 +674,37 @@ LingoValue LingoVm::callBuiltin(std::uint16_t symbolId,
         std::string s = toString(args[0]);
         return s.empty() ? std::int32_t{0} : static_cast<std::int32_t>(static_cast<unsigned char>(s[0]));
     }
-    if (eqIC(name, "numToChar") && !args.empty()) {
-        return std::string(1, static_cast<char>(lingoToInt(args[0]) & 0xFF));
+    if (eqIC(name, "numToChar") && !args.empty()) return std::string(1, static_cast<char>(lingoToInt(args[0]) & 0xFF));
+    if (eqIC(name, "offset") && args.size() >= 2) {
+        std::string sub = toLowerCopy(toString(args[0])), s = toLowerCopy(toString(args[1]));
+        std::size_t pos = s.find(sub);
+        return (pos == std::string::npos) ? std::int32_t{0} : static_cast<std::int32_t>(pos + 1);
     }
-    if (eqIC(name, "length") && !args.empty())
-        return static_cast<std::int32_t>(toString(args[0]).size());
-    if (eqIC(name, "voidp") && !args.empty())
-        return std::int32_t{std::holds_alternative<LingoVoid>(args[0]) ? 1 : 0};
-    if (eqIC(name, "stringp") && !args.empty())
-        return std::int32_t{std::holds_alternative<std::string>(args[0]) ? 1 : 0};
+    if (eqIC(name, "length") && !args.empty()) return static_cast<std::int32_t>(toString(args[0]).size());
+    if (eqIC(name, "voidp") && !args.empty()) return std::int32_t{std::holds_alternative<LingoVoid>(args[0]) ? 1 : 0};
+    if (eqIC(name, "stringp") && !args.empty()) return std::int32_t{std::holds_alternative<std::string>(args[0]) ? 1 : 0};
+    if (eqIC(name, "floatp") && !args.empty()) return std::int32_t{std::holds_alternative<double>(args[0]) ? 1 : 0};
+    if (eqIC(name, "integerp") && !args.empty()) return std::int32_t{std::holds_alternative<std::int32_t>(args[0]) ? 1 : 0};
+    if (eqIC(name, "symbolp") && !args.empty()) return std::int32_t{std::holds_alternative<LingoSymbol>(args[0]) ? 1 : 0};
     if (eqIC(name, "listp") && !args.empty())
         return std::int32_t{std::holds_alternative<std::shared_ptr<LingoList>>(args[0]) ||
+                            std::holds_alternative<std::shared_ptr<LingoPropList>>(args[0]) ? 1 : 0};
+    if (eqIC(name, "objectp") && !args.empty())
+        return std::int32_t{std::holds_alternative<std::shared_ptr<LingoObject>>(args[0]) ||
+                            std::holds_alternative<std::shared_ptr<LingoList>>(args[0]) ||
                             std::holds_alternative<std::shared_ptr<LingoPropList>>(args[0]) ? 1 : 0};
     if (eqIC(name, "call") && args.size() >= 2) {
         if (auto sym = std::get_if<LingoSymbol>(&args[0])) {
             std::vector<LingoValue> sub(args.begin() + 1, args.end());
             LingoValue ret = LingoVoid{};
-            if (auto obj = std::get_if<std::shared_ptr<LingoObject>>(&args[1]); obj && *obj) {
+            if (auto obj = std::get_if<std::shared_ptr<LingoObject>>(&args[1]); obj && *obj)
                 dispatchHandler(sym->id, sub, (*obj)->scriptChunkId, obj->get(), &ret);
-            } else {
+            else
                 dispatchHandler(sym->id, sub, 0, nullptr, &ret);
-            }
             return ret;
         }
         return LingoVoid{};
     }
-    if (eqIC(name, "objectp") && !args.empty())
-        return std::int32_t{std::holds_alternative<std::shared_ptr<LingoObject>>(args[0]) ||
-                            std::holds_alternative<std::shared_ptr<LingoList>>(args[0]) ||
-                            std::holds_alternative<std::shared_ptr<LingoPropList>>(args[0]) ? 1 : 0};
     if (eqIC(name, "bitAnd") && args.size() >= 2) return lingoToInt(args[0]) & lingoToInt(args[1]);
     if (eqIC(name, "bitOr") && args.size() >= 2)  return lingoToInt(args[0]) | lingoToInt(args[1]);
     if (eqIC(name, "bitXor") && args.size() >= 2) return lingoToInt(args[0]) ^ lingoToInt(args[1]);
@@ -568,30 +717,65 @@ LingoValue LingoVm::callBuiltin(std::uint16_t symbolId,
         if (traceCb_ && !args.empty()) traceCb_(std::string("PUT: ") + toString(args[0]));
         return std::int32_t{1};
     }
-
-    // Prefs & Flash UI shims.
     if (eqIC(name, "getPref") && !args.empty()) {
         auto it = prefs_.find(toString(args[0]));
         return (it != prefs_.end()) ? LingoValue{it->second} : LingoValue{LingoVoid{}};
     }
-    if (eqIC(name, "setPref") && args.size() >= 2) {
-        prefs_[toString(args[0])] = toString(args[1]);
-        return std::int32_t{1};
-    }
+    if (eqIC(name, "setPref") && args.size() >= 2) { prefs_[toString(args[0])] = toString(args[1]); return std::int32_t{1}; }
     if (eqIC(name, "setVariable")) {
-        if (args.size() >= 3) flashVars_[toString(args[1])] = args[2];
-        else if (args.size() == 2) flashVars_[toString(args[0])] = args[1];
+        std::string k;
+        LingoValue v = std::string("");
+        if (args.size() >= 3) { k = toString(args[1]); v = args[2]; }
+        else if (args.size() == 2) { k = toString(args[0]); v = args[1]; }
+        if (!k.empty()) {
+            // Strip leading Flash root prefixes like "/:" or "/" so HUD lookups match cleanly.
+            while (!k.empty() && (k[0] == '/' || k[0] == ':')) k.erase(0, 1);
+            flashVars_[k] = v;
+            if (traceCb_) traceCb_(std::string(callDepth_ * 2, ' ') + "   [SETVAR] " + k + " = " + toString(v));
+        }
         return std::int32_t{1};
     }
     if (eqIC(name, "getVariable")) {
         std::string k = (args.size() >= 2) ? toString(args[1]) : (args.empty() ? "" : toString(args[0]));
+        while (!k.empty() && (k[0] == '/' || k[0] == ':')) k.erase(0, 1);
         auto it = flashVars_.find(k);
         return (it != flashVars_.end()) ? it->second : LingoValue{std::string("")};
     }
-    if (eqIC(name, "flashFrameStop") || eqIC(name, "flashFramePlay") ||
-        eqIC(name, "setFlashProperty") || eqIC(name, "tellTarget") || eqIC(name, "endTellTarget")) {
+    if (eqIC(name, "tellTarget")) {
+        if (!args.empty()) {
+            if (auto sr = std::get_if<LingoSpriteRef>(&args[0])) flashTellTarget_ = sr->channel;
+            else flashTellTarget_ = lingoToInt(args[0]);
+        }
         return std::int32_t{1};
     }
+    if (eqIC(name, "endTellTarget")) {
+        flashTellTarget_ = 1;
+        return std::int32_t{1};
+    }
+    if (eqIC(name, "flashFrameStop") || eqIC(name, "flashFramePlay")) {
+        int ch = flashTellTarget_;
+        std::string lbl;
+        if (args.size() >= 3) {
+            if (auto sr = std::get_if<LingoSpriteRef>(&args[0])) ch = sr->channel;
+            else ch = lingoToInt(args[0]);
+            lbl = toString(args[1]) + ":" + toString(args[2]);
+        } else if (args.size() >= 2) {
+            if (auto sr = std::get_if<LingoSpriteRef>(&args[0])) ch = sr->channel;
+            else ch = lingoToInt(args[0]);
+            lbl = toString(args[1]);
+        } else if (args.size() == 1) {
+            lbl = toString(args[0]);
+        }
+        if (!lbl.empty() && ch >= 0 && ch < kMaxSprites) {
+            flashLabels_[ch] = lbl;
+            if (traceCb_) {
+                traceCb_(std::string(callDepth_ * 2, ' ') + "   [FLASH] ch=" +
+                         std::to_string(ch) + " -> " + lbl);
+            }
+        }
+        return std::int32_t{1};
+    }
+    if (eqIC(name, "setFlashProperty")) return std::int32_t{1};
     if (eqIC(name, "getFlashProperty")) return std::int32_t{0};
     if (eqIC(name, "sendSprite") && args.size() >= 2) {
         if (auto sym = std::get_if<LingoSymbol>(&args[1])) {
@@ -600,414 +784,362 @@ LingoValue LingoVm::callBuiltin(std::uint16_t symbolId,
         }
         return std::int32_t{1};
     }
-
-    // No-op desktop/licensing shims (ValidateKeyXtra.x32 is never executed or bypassed).
     if (eqIC(name, "checkReg") || eqIC(name, "createAndInstallMenus") ||
         eqIC(name, "sizeWindowFull") || eqIC(name, "sizeWindowRestore") ||
         eqIC(name, "doRegDialog") || eqIC(name, "alert") || eqIC(name, "forceAlert") ||
         eqIC(name, "quit") || eqIC(name, "gotoNetPage") || eqIC(name, "baSysFolder") ||
-        eqIC(name, "baReadRegString") || eqIC(name, "baWriteRegString") || eqIC(name, "baAdministrator") || eqIC(name, "initSound")) {
+        eqIC(name, "baReadRegString") || eqIC(name, "baWriteRegString") ||
+        eqIC(name, "baAdministrator") || eqIC(name, "initSound")) {
         return std::int32_t{0};
     }
-
-    if (eqIC(name, "return")) {
-        return args.empty() ? LingoValue{LingoVoid{}} : args[0];
-    }
+    if (eqIC(name, "return")) return args.empty() ? LingoValue{LingoVoid{}} : args[0];
 
     if (isObjCall && !args.empty()) {
         if (auto obj = std::get_if<std::shared_ptr<LingoObject>>(&args[0]); obj && *obj) {
             LingoValue ret = LingoVoid{};
-            if (dispatchHandler(symbolId, args, (*obj)->scriptChunkId, obj->get(), &ret)) {
-                return ret;
-            }
+            if (dispatchHandler(symbolId, args, (*obj)->scriptChunkId, obj->get(), &ret)) return ret;
         }
     }
-
     if (handled) *handled = false;
     return LingoVoid{};
 }
 
-bool LingoVm::dispatchHandler(std::uint16_t symbolId,
-                              const std::vector<LingoValue>& args,
-                              std::uint16_t preferScript,
-                              LingoObject* selfObj,
-                              LingoValue* outRet) {
-    if (callDepth_ >= 24) return false;
-
-    std::size_t matchIdx = gen::kHandlerCount;
-    for (std::size_t i = 0; i < gen::kHandlerCount; ++i) {
-        const auto& h = gen::kHandlers[i];
-        if (h.nameId == symbolId && h.codeLength > 0 &&
-            h.codeOffset + h.codeLength <= gen::kBytecodeBlobSize) {
-            if (preferScript != 0 && h.scriptChunkId == preferScript) {
-                matchIdx = i;
-                break;
-            }
-            if (matchIdx == gen::kHandlerCount) matchIdx = i;
-        }
-    }
-    if (matchIdx == gen::kHandlerCount) return false;
-
-    const auto& h = gen::kHandlers[matchIdx];
-    ++stats_.handlersDispatched;
-    if (traceCb_) {
-        traceCb_(std::string(callDepth_ * 2, ' ') + "-> " + gen::symbolName(symbolId) +
-                 " (script " + std::to_string(h.scriptChunkId) + ", " + std::to_string(h.codeLength) + "B)");
-    }
-    ++callDepth_;
-    std::vector<LingoValue> locals(48, LingoVoid{});
-    bool ok = executeBytecode(h.scriptChunkId, gen::kBytecodeBlob + h.codeOffset,
-                              h.codeLength, locals, args, selfObj, outRet);
-    --callDepth_;
-    return ok;
+// === AOT runtime primitives called directly by generated/varmintz_aot.cpp ===
+void LingoVm::aotPushZero() { ++stats_.instructionsExecuted; push(std::int32_t{0}); }
+void LingoVm::aotPushInt(std::int32_t v) { ++stats_.instructionsExecuted; push(v); }
+void LingoVm::aotPushLit(std::uint16_t sc, std::uint32_t litIdx) { ++stats_.instructionsExecuted; push(readLiteral(sc, litIdx)); }
+void LingoVm::aotPushSymb(std::uint16_t symId) { ++stats_.instructionsExecuted; push(LingoSymbol{symId}); }
+void LingoVm::aotPushArgList(std::uint8_t count, bool noRet) {
+    ++stats_.instructionsExecuted;
+    auto lst = std::make_shared<LingoList>();
+    lst->noRet = noRet;
+    lst->items.resize(count);
+    for (int i = static_cast<int>(count) - 1; i >= 0; --i) lst->items[i] = pop();
+    push(lst);
 }
-
-bool LingoVm::executeBytecode(std::uint16_t scriptChunkId,
-                              const std::uint8_t* code,
-                              std::uint32_t len,
-                              std::vector<LingoValue>& locals,
-                              const std::vector<LingoValue>& args,
-                              LingoObject* selfObj,
-                              LingoValue* outRet) {
-    std::uint32_t ip = 0;
-    std::uint32_t budget = 16384;
-
-    auto readU8 = [&]() -> std::uint8_t { return (ip < len) ? code[ip++] : 0; };
-    auto readU16 = [&]() -> std::uint16_t {
-        std::uint8_t hi = readU8(), lo = readU8();
-        return static_cast<std::uint16_t>((hi << 8) | lo);
-    };
-    auto readU32 = [&]() -> std::uint32_t {
-        std::uint32_t a = readU8(), b = readU8(), c = readU8(), d = readU8();
-        return (a << 24) | (b << 16) | (c << 8) | d;
-    };
-    auto popArgList = [&](bool& noRet) -> std::vector<LingoValue> {
-        LingoValue top = pop();
-        if (auto p = std::get_if<std::shared_ptr<LingoList>>(&top); p && *p) {
-            noRet = (*p)->noRet;
-            return (*p)->items;
+void LingoVm::aotBinOp(std::uint8_t op) {
+    ++stats_.instructionsExecuted;
+    LingoValue b = pop(), a = pop();
+    bool flt = std::holds_alternative<double>(a) || std::holds_alternative<double>(b);
+    switch (op) {
+        case 0x04: flt ? push(lingoToDouble(a) * lingoToDouble(b)) : push(lingoToInt(a) * lingoToInt(b)); break;
+        case 0x05: flt ? push(lingoToDouble(a) + lingoToDouble(b)) : push(lingoToInt(a) + lingoToInt(b)); break;
+        case 0x06: flt ? push(lingoToDouble(a) - lingoToDouble(b)) : push(lingoToInt(a) - lingoToInt(b)); break;
+        case 0x07:
+            if (flt) { double d = lingoToDouble(b); push(d != 0.0 ? lingoToDouble(a) / d : 0.0); }
+            else { std::int32_t d = lingoToInt(b); push(d != 0 ? lingoToInt(a) / d : 0); }
+            break;
+        case 0x08: { std::int32_t d = lingoToInt(b); push(d != 0 ? lingoToInt(a) % d : 0); break; }
+        default: push(std::int32_t{0}); break;
+    }
+}
+void LingoVm::aotInv() {
+    ++stats_.instructionsExecuted;
+    LingoValue a = pop();
+    if (std::holds_alternative<double>(a)) push(-lingoToDouble(a));
+    else push(-lingoToInt(a));
+}
+void LingoVm::aotJoinStr(bool pad) {
+    ++stats_.instructionsExecuted;
+    std::string b = toString(pop()), a = toString(pop());
+    push(pad ? (a + " " + b) : (a + b));
+}
+void LingoVm::aotCmp(std::uint8_t op) {
+    ++stats_.instructionsExecuted;
+    LingoValue b = pop(), a = pop();
+    switch (op) {
+        case 0x0c: push(std::int32_t{lingoToDouble(a) < lingoToDouble(b)}); break;
+        case 0x0d: push(std::int32_t{lingoToDouble(a) <= lingoToDouble(b)}); break;
+        case 0x0e: push(std::int32_t{!valuesEqual(a, b)}); break;
+        case 0x0f: push(std::int32_t{valuesEqual(a, b)}); break;
+        case 0x10: push(std::int32_t{lingoToDouble(a) > lingoToDouble(b)}); break;
+        case 0x11: push(std::int32_t{lingoToDouble(a) >= lingoToDouble(b)}); break;
+        default: push(std::int32_t{0}); break;
+    }
+}
+void LingoVm::aotLogic(std::uint8_t op) {
+    ++stats_.instructionsExecuted;
+    bool b = lingoTruthy(pop()), a = lingoTruthy(pop());
+    push(std::int32_t{op == 0x12 ? (a && b) : (a || b)});
+}
+void LingoVm::aotNot() { ++stats_.instructionsExecuted; push(std::int32_t{!lingoTruthy(pop())}); }
+void LingoVm::aotContainsStr() {
+    ++stats_.instructionsExecuted;
+    std::string sub = toLowerCopy(toString(pop())), s = toLowerCopy(toString(pop()));
+    push(std::int32_t{s.find(sub) != std::string::npos});
+}
+void LingoVm::aotOntoSpr() { ++stats_.instructionsExecuted; (void)pop(); (void)pop(); push(std::int32_t{0}); }
+void LingoVm::aotNewList() {
+    ++stats_.instructionsExecuted;
+    LingoValue top = pop();
+    auto lst = std::make_shared<LingoList>();
+    if (auto p = std::get_if<std::shared_ptr<LingoList>>(&top); p && *p) lst->items = (*p)->items;
+    push(lst);
+}
+void LingoVm::aotNewPropList() {
+    ++stats_.instructionsExecuted;
+    LingoValue top = pop();
+    auto pl = std::make_shared<LingoPropList>();
+    if (auto p = std::get_if<std::shared_ptr<LingoList>>(&top); p && *p) {
+        const auto& src = (*p)->items;
+        for (std::size_t i = 0; i + 1 < src.size(); i += 2) pl->entries.emplace_back(src[i], src[i + 1]);
+    }
+    push(pl);
+}
+void LingoVm::aotGetGlobal(std::uint16_t id) { ++stats_.instructionsExecuted; push(globals_.count(id) ? globals_[id] : LingoValue{LingoVoid{}}); }
+void LingoVm::aotSetGlobal(std::uint16_t id) { ++stats_.instructionsExecuted; globals_[id] = pop(); }
+void LingoVm::aotGetProp(std::uint16_t id, LingoObject* selfObj) {
+    ++stats_.instructionsExecuted;
+    if (selfObj) {
+        auto it = selfObj->props.find(gen::symbolName(id));
+        push(it != selfObj->props.end() ? it->second : LingoValue{LingoVoid{}});
+    } else push(properties_.count(id) ? properties_[id] : LingoValue{LingoVoid{}});
+}
+void LingoVm::aotSetProp(std::uint16_t id, LingoObject* selfObj) {
+    ++stats_.instructionsExecuted;
+    LingoValue val = pop();
+    if (selfObj) selfObj->props[gen::symbolName(id)] = std::move(val);
+    else properties_[id] = std::move(val);
+}
+void LingoVm::aotGetParam(const std::vector<LingoValue>& args, std::uint32_t idx) {
+    ++stats_.instructionsExecuted;
+    push(idx < args.size() ? args[idx] : LingoValue{LingoVoid{}});
+}
+void LingoVm::aotGetLocal(const std::vector<LingoValue>& locals, std::uint32_t idx) {
+    ++stats_.instructionsExecuted;
+    push(idx < locals.size() ? locals[idx] : LingoValue{LingoVoid{}});
+}
+void LingoVm::aotSetLocal(std::vector<LingoValue>& locals, std::uint32_t idx) {
+    ++stats_.instructionsExecuted;
+    if (idx < locals.size()) locals[idx] = pop();
+    else (void)pop();
+}
+bool LingoVm::aotPopTruthy() { ++stats_.instructionsExecuted; return lingoTruthy(pop()); }
+void LingoVm::aotLocalCall(std::uint16_t scriptChunkId, std::uint32_t localIdx, LingoObject* selfObj) {
+    ++stats_.instructionsExecuted;
+    bool noRet = false;
+    std::vector<LingoValue> callArgs;
+    LingoValue top = pop();
+    if (auto p = std::get_if<std::shared_ptr<LingoList>>(&top); p && *p) { noRet = (*p)->noRet; callArgs = (*p)->items; }
+    LingoValue ret = LingoVoid{};
+    dispatchLocalAot(scriptChunkId, localIdx, callArgs, selfObj, &ret);
+    if (!noRet) push(std::move(ret));
+}
+bool LingoVm::aotCall(std::uint16_t symId, bool isObj, std::uint16_t currentScript, LingoObject* selfObj, LingoValue* outRet) {
+    ++stats_.instructionsExecuted;
+    const char* cname = gen::symbolName(symId);
+    bool noRet = false;
+    std::vector<LingoValue> callArgs;
+    LingoValue top = pop();
+    if (auto p = std::get_if<std::shared_ptr<LingoList>>(&top); p && *p) { noRet = (*p)->noRet; callArgs = (*p)->items; }
+    bool handled = false;
+    LingoValue result = callBuiltin(symId, callArgs, isObj, currentScript, &handled);
+    if (!handled) handled = dispatchHandler(symId, callArgs, isObj ? 0 : currentScript, selfObj, &result);
+    if (!handled) {
+        ++stats_.unresolvedCalls;
+        if (traceCb_) traceCb_(std::string(callDepth_ * 2, ' ') + "?? unresolved: " + cname);
+    }
+    if (eqIC(cname, "return") && outRet) { *outRet = result; return true; }
+    if (!noRet) push(std::move(result));
+    return false;
+}
+void LingoVm::aotGetMovieProp(std::uint16_t symId) {
+    ++stats_.instructionsExecuted;
+    const char* n = gen::symbolName(symId);
+    if (eqIC(n, "ticks")) push(static_cast<std::int32_t>(stats_.ticks));
+    else if (eqIC(n, "timer")) push(static_cast<std::int32_t>(stats_.ticks >= timerStartTicks_ ? (stats_.ticks - timerStartTicks_) : 0));
+    else if (eqIC(n, "milliSeconds")) push(static_cast<std::int32_t>(elapsedMs_));
+    else if (eqIC(n, "frame")) push(static_cast<std::int32_t>(stats_.currentFrame));
+    else if (eqIC(n, "frameLabel")) push(std::string(currentFrameLabel()));
+    else if (eqIC(n, "mouseH")) push(static_cast<std::int32_t>(mouseX_));
+    else if (eqIC(n, "mouseV")) push(static_cast<std::int32_t>(mouseY_));
+    else if (eqIC(n, "mouseLoc")) push(LingoPoint{static_cast<std::int32_t>(mouseX_), static_cast<std::int32_t>(mouseY_)});
+    else if (eqIC(n, "currentSpriteNum")) push(currentSpriteNum_);
+    else if (eqIC(n, "keyCode")) push(lastKeyCode_);
+    else if (eqIC(n, "clickOn")) push(lastClickOn_);
+    else if (eqIC(n, "stageLeft")) push(std::int32_t{0});
+    else if (eqIC(n, "stageTop")) push(std::int32_t{0});
+    else if (eqIC(n, "stageRight")) push(static_cast<std::int32_t>(kStageWidth));
+    else if (eqIC(n, "stageBottom")) push(static_cast<std::int32_t>(kStageHeight));
+    else if (eqIC(n, "platform")) push(std::string("Android"));
+    else if (eqIC(n, "runMode")) push(std::string("Projector"));
+    else if (eqIC(n, "itemDelimiter")) push(itemDelimiter_);
+    else if (eqIC(n, "actorList")) push(actorList_);
+    else if (eqIC(n, "moviePath")) push(std::string(""));
+    else if (eqIC(n, "randomSeed")) push(static_cast<std::int32_t>(randomSeed_));
+    else if (eqIC(n, "desktopRectList")) {
+        auto l = std::make_shared<LingoList>();
+        l->items.push_back(LingoRect{0, 0, kStageWidth, kStageHeight});
+        push(l);
+    } else push(LingoVoid{});
+}
+void LingoVm::aotSetMovieProp(std::uint16_t symId) {
+    ++stats_.instructionsExecuted;
+    const char* n = gen::symbolName(symId);
+    LingoValue val = pop();
+    if (eqIC(n, "itemDelimiter")) itemDelimiter_ = toString(val);
+    else if (eqIC(n, "randomSeed")) randomSeed_ = static_cast<std::uint32_t>(lingoToInt(val));
+    else if (eqIC(n, "actorList")) {
+        if (auto p = std::get_if<std::shared_ptr<LingoList>>(&val); p && *p) actorList_ = *p;
+    }
+}
+void LingoVm::aotGetObjProp(std::uint16_t symId) {
+    ++stats_.instructionsExecuted;
+    const char* pn = gen::symbolName(symId);
+    LingoValue obj = pop();
+    if (auto sr = std::get_if<LingoSpriteRef>(&obj)) {
+        int ch = sr->channel;
+        if (ch >= 0 && ch < kMaxSprites) {
+            const auto& s = sprites_[ch];
+            if (eqIC(pn, "locH")) { push(static_cast<std::int32_t>(s.x)); return; }
+            if (eqIC(pn, "locV")) { push(static_cast<std::int32_t>(s.y)); return; }
+            if (eqIC(pn, "locZ")) { push(s.locZ); return; }
+            if (eqIC(pn, "loc"))  { push(LingoPoint{static_cast<std::int32_t>(s.x), static_cast<std::int32_t>(s.y)}); return; }
+            if (eqIC(pn, "width")){ push(static_cast<std::int32_t>(s.w)); return; }
+            if (eqIC(pn, "height")){ push(static_cast<std::int32_t>(s.h)); return; }
+            if (eqIC(pn, "left")) { push(static_cast<std::int32_t>(s.x)); return; }
+            if (eqIC(pn, "top"))  { push(static_cast<std::int32_t>(s.y)); return; }
+            if (eqIC(pn, "right")){ push(static_cast<std::int32_t>(s.x + s.w)); return; }
+            if (eqIC(pn, "bottom")){ push(static_cast<std::int32_t>(s.y + s.h)); return; }
+            if (eqIC(pn, "visible")){ push(std::int32_t{s.visible ? 1 : 0}); return; }
+            if (eqIC(pn, "flipH"))  { push(std::int32_t{s.flipH ? 1 : 0}); return; }
+            if (eqIC(pn, "puppet")) { push(std::int32_t{s.puppet ? 1 : 0}); return; }
+            if (eqIC(pn, "ink"))    { push(static_cast<std::int32_t>(s.ink)); return; }
+            if (eqIC(pn, "blend"))  { push(static_cast<std::int32_t>(s.a * 100 / 255)); return; }
+            if (eqIC(pn, "foreColor")){ push(s.foreColor); return; }
+            if (eqIC(pn, "spriteNum")){ push(ch); return; }
+            if (eqIC(pn, "member")) { push(LingoMemberRef{s.memberId, s.name}); return; }
         }
-        noRet = false;
-        return {};
+    } else if (auto mr = std::get_if<LingoMemberRef>(&obj)) {
+        if (eqIC(pn, "number")) { push(mr->memberId); return; }
+        if (eqIC(pn, "name"))   { push(mr->memberName.empty() ? ("member_" + std::to_string(mr->memberId)) : mr->memberName); return; }
+        if (eqIC(pn, "text")) {
+            auto it = memberTexts_.find(mr->memberId);
+            push(it != memberTexts_.end() ? it->second : std::string(""));
+            return;
+        }
+    } else if (auto lo = std::get_if<std::shared_ptr<LingoObject>>(&obj); lo && *lo) {
+        auto it = (*lo)->props.find(pn);
+        push(it != (*lo)->props.end() ? it->second : LingoValue{LingoVoid{}});
+        return;
+    } else if (auto lst = std::get_if<std::shared_ptr<LingoList>>(&obj); lst && *lst) {
+        if (eqIC(pn, "count")) { push(static_cast<std::int32_t>((*lst)->items.size())); return; }
+    } else if (auto pl = std::get_if<std::shared_ptr<LingoPropList>>(&obj); pl && *pl) {
+        if (eqIC(pn, "count")) { push(static_cast<std::int32_t>((*pl)->entries.size())); return; }
+    }
+    push(LingoVoid{});
+}
+void LingoVm::aotSetObjProp(std::uint16_t symId) {
+    ++stats_.instructionsExecuted;
+    const char* pn = gen::symbolName(symId);
+    LingoValue val = pop();
+    LingoValue obj = pop();
+    if (auto sr = std::get_if<LingoSpriteRef>(&obj)) {
+        int ch = sr->channel;
+        if (ch >= 0 && ch < kMaxSprites) {
+            auto& s = sprites_[ch];
+            if (eqIC(pn, "locH")) s.x = static_cast<float>(lingoToDouble(val));
+            else if (eqIC(pn, "locV")) s.y = static_cast<float>(lingoToDouble(val));
+            else if (eqIC(pn, "locZ")) s.locZ = lingoToInt(val);
+            else if (eqIC(pn, "loc")) {
+                if (auto pt = std::get_if<LingoPoint>(&val)) { s.x = static_cast<float>(pt->x); s.y = static_cast<float>(pt->y); }
+            } else if (eqIC(pn, "width")) s.w = static_cast<float>(lingoToDouble(val));
+            else if (eqIC(pn, "height")) s.h = static_cast<float>(lingoToDouble(val));
+            else if (eqIC(pn, "visible")) s.visible = lingoTruthy(val);
+            else if (eqIC(pn, "flipH")) s.flipH = lingoTruthy(val);
+            else if (eqIC(pn, "puppet")) s.puppet = lingoTruthy(val);
+            else if (eqIC(pn, "ink")) s.ink = static_cast<std::uint8_t>(lingoToInt(val));
+            else if (eqIC(pn, "blend")) s.a = static_cast<std::uint8_t>(std::clamp(lingoToInt(val), 0, 100) * 255 / 100);
+            else if (eqIC(pn, "foreColor")) s.foreColor = lingoToInt(val);
+            else if (eqIC(pn, "name")) s.name = toString(val);
+            else if (eqIC(pn, "member")) {
+                if (auto mr = std::get_if<LingoMemberRef>(&val)) s.memberId = mr->memberId;
+                else s.memberId = lingoToInt(val);
+            }
+        }
+    } else if (auto mr = std::get_if<LingoMemberRef>(&obj)) {
+        if (eqIC(pn, "text")) memberTexts_[mr->memberId] = toString(val);
+    } else if (auto lo = std::get_if<std::shared_ptr<LingoObject>>(&obj); lo && *lo) {
+        (*lo)->props[pn] = std::move(val);
+    }
+}
+void LingoVm::aotGetChunk() {
+    ++stats_.instructionsExecuted;
+    // Director 8.5 stack (bottom -> top):
+    // firstChar, lastChar, firstWord, lastWord, firstItem, lastItem, firstLine, lastLine, src
+    std::string s = toString(pop());
+    std::int32_t lastLine  = lingoToInt(pop());
+    std::int32_t firstLine = lingoToInt(pop());
+    std::int32_t lastItem  = lingoToInt(pop());
+    std::int32_t firstItem = lingoToInt(pop());
+    std::int32_t lastWord  = lingoToInt(pop());
+    std::int32_t firstWord = lingoToInt(pop());
+    std::int32_t lastChar  = lingoToInt(pop());
+    std::int32_t firstChar = lingoToInt(pop());
+
+    auto sliceByDelim = [](const std::string& src, const std::string& delim, std::int32_t f, std::int32_t l) -> std::string {
+        if (f <= 0) return src;
+        if (l <= 0) l = f;
+        std::vector<std::string> parts;
+        if (delim.empty()) { parts.push_back(src); }
+        else {
+            std::size_t pos = 0, found;
+            while ((found = src.find(delim, pos)) != std::string::npos) {
+                parts.push_back(src.substr(pos, found - pos));
+                pos = found + delim.size();
+            }
+            parts.push_back(src.substr(pos));
+        }
+        std::int32_t n = static_cast<std::int32_t>(parts.size());
+        if (f > n) return "";
+        if (l > n) l = n;
+        std::string out;
+        for (std::int32_t i = f - 1; i < l; ++i) {
+            if (!out.empty()) out += delim;
+            out += parts[i];
+        }
+        return out;
     };
 
-    while (ip < len && budget-- > 0) {
-        std::uint32_t opStart = ip;
-        std::uint8_t op = code[ip++];
-        ++stats_.instructionsExecuted;
-
-        switch (op) {
-            case kOpRet: return true;
-            case kOpPushZero: push(std::int32_t{0}); break;
-            case kOpMul: {
-                LingoValue b = pop(), a = pop();
-                if (std::holds_alternative<double>(a) || std::holds_alternative<double>(b))
-                    push(lingoToDouble(a) * lingoToDouble(b));
-                else push(lingoToInt(a) * lingoToInt(b));
-                break;
+    if (firstLine > 0) {
+        std::string norm;
+        for (char ch : s) norm.push_back(ch == '\r' ? '\n' : ch);
+        s = sliceByDelim(norm, "\n", firstLine, lastLine);
+    }
+    if (firstItem > 0) {
+        s = sliceByDelim(s, itemDelimiter_.empty() ? "," : itemDelimiter_, firstItem, lastItem);
+    }
+    if (firstWord > 0) {
+        std::vector<std::string> words;
+        std::istringstream iss(s);
+        std::string w;
+        while (iss >> w) words.push_back(w);
+        std::int32_t n = static_cast<std::int32_t>(words.size());
+        if (firstWord > n) s.clear();
+        else {
+            std::int32_t l = (lastWord <= 0) ? firstWord : std::min(lastWord, n);
+            std::string out;
+            for (std::int32_t i = firstWord - 1; i < l; ++i) {
+                if (!out.empty()) out.push_back(' ');
+                out += words[i];
             }
-            case kOpAdd: {
-                LingoValue b = pop(), a = pop();
-                if (std::holds_alternative<double>(a) || std::holds_alternative<double>(b))
-                    push(lingoToDouble(a) + lingoToDouble(b));
-                else push(lingoToInt(a) + lingoToInt(b));
-                break;
-            }
-            case kOpSub: {
-                LingoValue b = pop(), a = pop();
-                if (std::holds_alternative<double>(a) || std::holds_alternative<double>(b))
-                    push(lingoToDouble(a) - lingoToDouble(b));
-                else push(lingoToInt(a) - lingoToInt(b));
-                break;
-            }
-            case kOpDiv: {
-                LingoValue b = pop(), a = pop();
-                if (std::holds_alternative<double>(a) || std::holds_alternative<double>(b)) {
-                    double dv = lingoToDouble(b);
-                    push(dv != 0.0 ? (lingoToDouble(a) / dv) : 0.0);
-                } else {
-                    std::int32_t iv = lingoToInt(b);
-                    push(iv != 0 ? (lingoToInt(a) / iv) : 0);
-                }
-                break;
-            }
-            case kOpMod: { std::int32_t b = lingoToInt(pop()), a = lingoToInt(pop()); push(b != 0 ? (a % b) : 0); break; }
-            case kOpInv: {
-                LingoValue a = pop();
-                if (std::holds_alternative<double>(a)) push(-lingoToDouble(a));
-                else push(-lingoToInt(a));
-                break;
-            }
-            case kOpJoinStr: { std::string b = toString(pop()), a = toString(pop()); push(a + b); break; }
-            case kOpJoinPadStr: { std::string b = toString(pop()), a = toString(pop()); push(a + " " + b); break; }
-            case kOpLt: { LingoValue b = pop(), a = pop(); push(std::int32_t{lingoToDouble(a) < lingoToDouble(b)}); break; }
-            case kOpLtEq: { LingoValue b = pop(), a = pop(); push(std::int32_t{lingoToDouble(a) <= lingoToDouble(b)}); break; }
-            case kOpNtEq: { LingoValue b = pop(), a = pop(); push(std::int32_t{!valuesEqual(a, b)}); break; }
-            case kOpEq: { LingoValue b = pop(), a = pop(); push(std::int32_t{valuesEqual(a, b)}); break; }
-            case kOpGt: { LingoValue b = pop(), a = pop(); push(std::int32_t{lingoToDouble(a) > lingoToDouble(b)}); break; }
-            case kOpGtEq: { LingoValue b = pop(), a = pop(); push(std::int32_t{lingoToDouble(a) >= lingoToDouble(b)}); break; }
-            case kOpAnd: { bool b = lingoTruthy(pop()), a = lingoTruthy(pop()); push(std::int32_t{a && b}); break; }
-            case kOpOr: { bool b = lingoTruthy(pop()), a = lingoTruthy(pop()); push(std::int32_t{a || b}); break; }
-            case kOpNot: push(std::int32_t{!lingoTruthy(pop())}); break;
-            case kOpContainsStr:
-            case kOpContains0Str: {
-                std::string sub = toLowerCopy(toString(pop())), s = toLowerCopy(toString(pop()));
-                push(std::int32_t{s.find(sub) != std::string::npos});
-                break;
-            }
-            case kOpOntoSpr: (void)pop(); (void)pop(); push(std::int32_t{0}); break;
-            case kOpNewList: {
-                bool noRet = false;
-                auto src = popArgList(noRet);
-                auto lst = std::make_shared<LingoList>();
-                lst->items = std::move(src);
-                push(lst);
-                break;
-            }
-            case kOpNewPropList: {
-                bool noRet = false;
-                auto src = popArgList(noRet);
-                auto pl = std::make_shared<LingoPropList>();
-                for (std::size_t i = 0; i + 1 < src.size(); i += 2) pl->entries.emplace_back(src[i], src[i + 1]);
-                push(pl);
-                break;
-            }
-            case kOpPushInt8: push(static_cast<std::int32_t>(static_cast<std::int8_t>(readU8()))); break;
-            case kOpPushInt16: push(static_cast<std::int32_t>(static_cast<std::int16_t>(readU16()))); break;
-            case kOpPushInt32: push(static_cast<std::int32_t>(readU32())); break;
-            case kOpPushFloat32: push(readLiteral(scriptChunkId, readU16())); break;
-            case kOpPushArgList:
-            case kOpPushArgListNoRet: {
-                std::uint8_t count = readU8();
-                auto lst = std::make_shared<LingoList>();
-                lst->noRet = (op == kOpPushArgListNoRet);
-                lst->items.resize(count);
-                for (int i = static_cast<int>(count) - 1; i >= 0; --i) lst->items[i] = pop();
-                push(lst);
-                break;
-            }
-            case kOpPushCons: push(readLiteral(scriptChunkId, readU8())); break;
-            case kOpPushCons4: push(readLiteral(scriptChunkId, readU32())); break;
-            case kOpPushSymb: push(LingoSymbol{readU8()}); break;
-            case kOpGetGlobal: { std::uint16_t id = readU8(); push(globals_.count(id) ? globals_[id] : LingoValue{LingoVoid{}}); break; }
-            case kOpGetGlobal2: { std::uint16_t id = readU16(); push(globals_.count(id) ? globals_[id] : LingoValue{LingoVoid{}}); break; }
-            case kOpSetGlobal: { std::uint16_t id = readU8(); globals_[id] = pop(); break; }
-            case kOpSetGlobal2: { std::uint16_t id = readU16(); globals_[id] = pop(); break; }
-            case kOpGetProp:
-            case kOpGetProp2: {
-                std::uint16_t id = (op == kOpGetProp2) ? readU16() : readU8();
-                if (selfObj) {
-                    auto it = selfObj->props.find(gen::symbolName(id));
-                    push(it != selfObj->props.end() ? it->second : LingoValue{LingoVoid{}});
-                } else {
-                    push(properties_.count(id) ? properties_[id] : LingoValue{LingoVoid{}});
-                }
-                break;
-            }
-            case kOpSetProp:
-            case kOpSetProp2: {
-                std::uint16_t id = (op == kOpSetProp2) ? readU16() : readU8();
-                LingoValue val = pop();
-                if (selfObj) selfObj->props[gen::symbolName(id)] = std::move(val);
-                else properties_[id] = std::move(val);
-                break;
-            }
-            case kOpGetLocal: { std::uint8_t idx = readU8(); push(idx < locals.size() ? locals[idx] : LingoValue{LingoVoid{}}); break; }
-            case kOpSetLocal: { std::uint8_t idx = readU8(); if (idx < locals.size()) locals[idx] = pop(); else (void)pop(); break; }
-            case kOpGetParam: { std::uint8_t idx = readU8(); push(idx < args.size() ? args[idx] : LingoValue{LingoVoid{}}); break; }
-            case kOpSetParam: (void)readU8(); (void)pop(); break;
-            case kOpJmp: { std::uint8_t off = readU8(); ip = std::min(len, opStart + off); break; }
-            case kOpJmp2: { std::uint16_t off = readU16(); ip = std::min(len, opStart + off); break; }
-            case kOpEndRepeat: { std::uint16_t back = readU16(); ip = (opStart >= back) ? (opStart - back) : 0; break; }
-            case kOpJmpIfZ: { std::uint16_t off = readU16(); if (!lingoTruthy(pop())) ip = std::min(len, opStart + off); break; }
-            case kOpLocalCall:
-            case kOpExtCall:
-            case kOpExtCall2:
-            case kOpObjCall:
-            case kOpObjCall2: {
-                bool isObj = (op == kOpObjCall || op == kOpObjCall2);
-                std::uint16_t sym = (op == kOpExtCall2 || op == kOpObjCall2) ? readU16() : readU8();
-                const char* cname = gen::symbolName(sym);
-                bool noRet = false;
-                auto callArgs = popArgList(noRet);
-                LingoValue result = LingoVoid{};
-                bool handled = false;
-                if (op == kOpLocalCall) {
-                    std::size_t localCount = 0;
-                    for (std::size_t hi = 0; hi < gen::kHandlerCount; ++hi) {
-                        if (gen::kHandlers[hi].scriptChunkId == scriptChunkId) {
-                            if (localCount == sym) {
-                                const auto& lh = gen::kHandlers[hi];
-                                if (callDepth_ < 24 && lh.codeLength > 0 &&
-                                    lh.codeOffset + lh.codeLength <= gen::kBytecodeBlobSize) {
-                                    ++stats_.handlersDispatched;
-                                    if (traceCb_) {
-                                        traceCb_(std::string(callDepth_ * 2, ' ') + "-> local#" +
-                                                 std::to_string(sym) + " " + gen::symbolName(lh.nameId) +
-                                                 " (script " + std::to_string(scriptChunkId) + ")");
-                                    }
-                                    ++callDepth_;
-                                    std::vector<LingoValue> subLocals(48, LingoVoid{});
-                                    handled = executeBytecode(scriptChunkId, gen::kBytecodeBlob + lh.codeOffset,
-                                                              lh.codeLength, subLocals, callArgs, selfObj, &result);
-                                    --callDepth_;
-                                }
-                                break;
-                            }
-                            ++localCount;
-                        }
-                    }
-                } else {
-                    result = callBuiltin(sym, callArgs, isObj, scriptChunkId, &handled);
-                    if (!handled) {
-                        handled = dispatchHandler(sym, callArgs, isObj ? 0 : scriptChunkId, selfObj, &result);
-                    }
-                }
-                if (!handled) {
-                    ++stats_.unresolvedCalls;
-                    if (traceCb_) traceCb_(std::string(callDepth_ * 2, ' ') + "?? unresolved: " + cname);
-                }
-                if (eqIC(cname, "return") && outRet) {
-                    *outRet = result;
-                    return true;
-                }
-                if (!noRet) push(std::move(result));
-                break;
-            }
-            case kOpGetMovieInfo:
-            case kOpGetMovieProp:
-            case kOpGetMovieProp2: {
-                std::uint16_t sym = (op == kOpGetMovieProp2) ? readU16() : readU8();
-                const char* n = gen::symbolName(sym);
-                if (eqIC(n, "ticks")) push(static_cast<std::int32_t>(stats_.ticks * 60 / 60));
-                else if (eqIC(n, "milliSeconds")) push(static_cast<std::int32_t>(elapsedMs_));
-                else if (eqIC(n, "frame")) push(static_cast<std::int32_t>(stats_.currentFrame));
-                else if (eqIC(n, "frameLabel")) push(std::string(currentFrameLabel()));
-                else if (eqIC(n, "mouseH")) push(static_cast<std::int32_t>(mouseX_));
-                else if (eqIC(n, "mouseV")) push(static_cast<std::int32_t>(mouseY_));
-                else if (eqIC(n, "mouseLoc")) push(LingoPoint{static_cast<std::int32_t>(mouseX_), static_cast<std::int32_t>(mouseY_)});
-                else if (eqIC(n, "platform")) push(std::string("Android"));
-                else if (eqIC(n, "runMode")) push(std::string("Projector"));
-                else if (eqIC(n, "itemDelimiter")) push(itemDelimiter_);
-                else if (eqIC(n, "actorList")) push(actorList_);
-                else if (eqIC(n, "moviePath")) push(std::string(""));
-                else if (eqIC(n, "randomSeed")) push(static_cast<std::int32_t>(randomSeed_));
-                else if (eqIC(n, "desktopRectList")) {
-                    auto l = std::make_shared<LingoList>();
-                    l->items.push_back(LingoRect{0, 0, kStageWidth, kStageHeight});
-                    push(l);
-                } else push(LingoVoid{});
-                break;
-            }
-            case kOpSetMovieProp:
-            case kOpSetMovieProp2: {
-                std::uint16_t sym = (op == kOpSetMovieProp2) ? readU16() : readU8();
-                const char* n = gen::symbolName(sym);
-                LingoValue val = pop();
-                if (eqIC(n, "itemDelimiter")) itemDelimiter_ = toString(val);
-                else if (eqIC(n, "randomSeed")) randomSeed_ = static_cast<std::uint32_t>(lingoToInt(val));
-                else if (eqIC(n, "actorList")) {
-                    if (auto p = std::get_if<std::shared_ptr<LingoList>>(&val); p && *p) actorList_ = *p;
-                }
-                break;
-            }
-            case kOpGetObjProp:
-            case kOpGetChainedProp:
-            case kOpGetObjProp2: {
-                std::uint16_t sym = (op == kOpGetObjProp2) ? readU16() : readU8();
-                const char* pn = gen::symbolName(sym);
-                LingoValue obj = pop();
-                if (auto sr = std::get_if<LingoSpriteRef>(&obj)) {
-                    int ch = sr->channel;
-                    if (ch >= 0 && ch < kMaxSprites) {
-                        const auto& s = sprites_[ch];
-                        if (eqIC(pn, "locH")) { push(static_cast<std::int32_t>(s.x)); break; }
-                        if (eqIC(pn, "locV")) { push(static_cast<std::int32_t>(s.y)); break; }
-                        if (eqIC(pn, "locZ")) { push(s.locZ); break; }
-                        if (eqIC(pn, "loc"))  { push(LingoPoint{static_cast<std::int32_t>(s.x), static_cast<std::int32_t>(s.y)}); break; }
-                        if (eqIC(pn, "width")){ push(static_cast<std::int32_t>(s.w)); break; }
-                        if (eqIC(pn, "height")){ push(static_cast<std::int32_t>(s.h)); break; }
-                        if (eqIC(pn, "left")) { push(static_cast<std::int32_t>(s.x)); break; }
-                        if (eqIC(pn, "top"))  { push(static_cast<std::int32_t>(s.y)); break; }
-                        if (eqIC(pn, "right")){ push(static_cast<std::int32_t>(s.x + s.w)); break; }
-                        if (eqIC(pn, "bottom")){ push(static_cast<std::int32_t>(s.y + s.h)); break; }
-                        if (eqIC(pn, "visible")){ push(std::int32_t{s.visible ? 1 : 0}); break; }
-                        if (eqIC(pn, "flipH"))  { push(std::int32_t{s.flipH ? 1 : 0}); break; }
-                        if (eqIC(pn, "ink"))    { push(static_cast<std::int32_t>(s.ink)); break; }
-                        if (eqIC(pn, "blend"))  { push(static_cast<std::int32_t>(s.a * 100 / 255)); break; }
-                        if (eqIC(pn, "foreColor")){ push(s.foreColor); break; }
-                        if (eqIC(pn, "spriteNum")){ push(ch); break; }
-                        if (eqIC(pn, "member")) { push(LingoMemberRef{s.memberId, s.name}); break; }
-                    }
-                } else if (auto mr = std::get_if<LingoMemberRef>(&obj)) {
-                    if (eqIC(pn, "number")) { push(mr->memberId); break; }
-                    if (eqIC(pn, "name"))   { push(mr->memberName.empty() ? ("member_" + std::to_string(mr->memberId)) : mr->memberName); break; }
-                    if (eqIC(pn, "text"))   { push(std::string("")); break; }
-                } else if (auto lo = std::get_if<std::shared_ptr<LingoObject>>(&obj); lo && *lo) {
-                    auto it = (*lo)->props.find(pn);
-                    push(it != (*lo)->props.end() ? it->second : LingoValue{LingoVoid{}});
-                    break;
-                } else if (auto lst = std::get_if<std::shared_ptr<LingoList>>(&obj); lst && *lst) {
-                    if (eqIC(pn, "count")) { push(static_cast<std::int32_t>((*lst)->items.size())); break; }
-                } else if (auto pl = std::get_if<std::shared_ptr<LingoPropList>>(&obj); pl && *pl) {
-                    if (eqIC(pn, "count")) { push(static_cast<std::int32_t>((*pl)->entries.size())); break; }
-                }
-                push(LingoVoid{});
-                break;
-            }
-            case kOpSetObjProp:
-            case kOpSetObjProp2: {
-                std::uint16_t sym = (op == kOpSetObjProp2) ? readU16() : readU8();
-                const char* pn = gen::symbolName(sym);
-                LingoValue val = pop();
-                LingoValue obj = pop();
-                if (auto sr = std::get_if<LingoSpriteRef>(&obj)) {
-                    int ch = sr->channel;
-                    if (ch >= 0 && ch < kMaxSprites) {
-                        auto& s = sprites_[ch];
-                        if (eqIC(pn, "locH")) s.x = static_cast<float>(lingoToDouble(val));
-                        else if (eqIC(pn, "locV")) s.y = static_cast<float>(lingoToDouble(val));
-                        else if (eqIC(pn, "locZ")) s.locZ = lingoToInt(val);
-                        else if (eqIC(pn, "loc")) {
-                            if (auto pt = std::get_if<LingoPoint>(&val)) { s.x = static_cast<float>(pt->x); s.y = static_cast<float>(pt->y); }
-                        } else if (eqIC(pn, "width")) s.w = static_cast<float>(lingoToDouble(val));
-                        else if (eqIC(pn, "height")) s.h = static_cast<float>(lingoToDouble(val));
-                        else if (eqIC(pn, "visible")) s.visible = lingoTruthy(val);
-                        else if (eqIC(pn, "flipH")) s.flipH = lingoTruthy(val);
-                        else if (eqIC(pn, "ink")) s.ink = static_cast<std::uint8_t>(lingoToInt(val));
-                        else if (eqIC(pn, "blend")) s.a = static_cast<std::uint8_t>(std::clamp(lingoToInt(val), 0, 100) * 255 / 100);
-                        else if (eqIC(pn, "foreColor")) s.foreColor = lingoToInt(val);
-                        else if (eqIC(pn, "name")) s.name = toString(val);
-                        else if (eqIC(pn, "member")) {
-                            if (auto mr = std::get_if<LingoMemberRef>(&val)) s.memberId = mr->memberId;
-                            else s.memberId = lingoToInt(val);
-                        }
-                    }
-                } else if (auto lo = std::get_if<std::shared_ptr<LingoObject>>(&obj); lo && *lo) {
-                    (*lo)->props[pn] = std::move(val);
-                }
-                break;
-            }
-            case kOpGetChunk: (void)readU8(); (void)pop(); push(std::string("")); break;
-            case kOpGet: (void)readU8(); push(LingoVoid{}); break;
-            case kOpSet: (void)readU8(); (void)pop(); break;
-            case kOpPut: (void)readU8(); (void)pop(); break;
-            case kOpPeek: { std::uint8_t idx = readU8(); if (idx < stack_.size()) push(stack_[stack_.size() - 1 - idx]); break; }
-            case kOpPop: { std::uint8_t n = readU8(); for (std::uint8_t i = 0; i < n; ++i) (void)pop(); break; }
-            case kOpSwap: {
-                (void)readU16();
-                if (stack_.size() >= 2) std::swap(stack_[stack_.size() - 1], stack_[stack_.size() - 2]);
-                break;
-            }
-            default:
-                ++stats_.unhandledOpcodes;
-                if (op >= 0xC0) ip += 4;
-                else if (op >= 0x80) ip += 2;
-                else if (op >= 0x40) ip += 1;
-                break;
+            s = std::move(out);
         }
     }
-    return true;
+    if (firstChar > 0) {
+        std::int32_t n = static_cast<std::int32_t>(s.size());
+        if (firstChar > n) s.clear();
+        else {
+            std::int32_t l = (lastChar <= 0) ? firstChar : std::min(lastChar, n);
+            if (l < firstChar) s.clear();
+            else s = s.substr(static_cast<std::size_t>(firstChar - 1), static_cast<std::size_t>(l - firstChar + 1));
+        }
+    }
+    push(std::move(s));
 }
+void LingoVm::aotPeek(std::uint32_t idx) { ++stats_.instructionsExecuted; if (idx < stack_.size()) push(stack_[stack_.size() - 1 - idx]); }
+void LingoVm::aotPop(std::uint32_t count) { ++stats_.instructionsExecuted; for (std::uint32_t i = 0; i < count; ++i) (void)pop(); }
+void LingoVm::aotSwap() { ++stats_.instructionsExecuted; if (stack_.size() >= 2) std::swap(stack_[stack_.size() - 1], stack_[stack_.size() - 2]); }
+void LingoVm::aotUnhandled(std::uint8_t /*op*/) { ++stats_.unhandledOpcodes; }
 
 } // namespace varmintz

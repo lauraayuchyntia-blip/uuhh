@@ -18,51 +18,28 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.5'
-          validate-wrappers: false
+      - name: Set up Android SDK & NDK
+        uses: android-actions/setup-android@v3
 
       - name: Install Android platform, CMake & NDK
-        env:
-          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
-          ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
-          set -e
-          SDKMANAGER=""
-          for p in \
-            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
-            "$ANDROID_HOME/cmdline-tools/bin/sdkmanager" \
-            "$(command -v sdkmanager || true)"; do
-            if [ -n "$p" ] && [ -x "$p" ]; then
-              SDKMANAGER="$p"
-              break
-            fi
-          done
-          if [ -z "$SDKMANAGER" ]; then
-            echo "sdkmanager not found under $ANDROID_HOME"
-            exit 1
-          fi
-          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" \
-            "platforms;android-34" \
-            "build-tools;34.0.0" \
-            "cmake;3.22.1" \
-            "ndk;26.1.10909125"
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "cmake;3.22.1" "ndk;26.1.10909125"
 
-      - name: Ensure gradlew & Build Debug APK
+      - name: Generate AOT C++ handlers from rac-code.cct
         run: |
-          set -e
-          if [ ! -f ./gradlew ]; then
-            gradle wrapper --gradle-version 8.5 --no-daemon
-          fi
+          python3 tools/aot_lingo_to_cpp.py
+
+      - name: Generate Gradle wrapper
+        run: |
+          gradle wrapper --gradle-version 8.5
+
+      - name: Build Debug APK
+        run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: varmintz-native-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
