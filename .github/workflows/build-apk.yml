@@ -15,27 +15,49 @@ jobs:
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
+          distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK & NDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android platform, CMake & NDK
+      - name: Set up Android SDK, NDK & CMake
         run: |
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "cmake;3.22.1" "ndk;26.1.10909125"
+          # Gunakan sdkmanager bawaan GitHub runner (menghindari bug 'tools' di setup-android@v3)
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -f "$SDKMANAGER" ]; then
+            SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name "sdkmanager" | sort -V | tail -n 1)
+          fi
 
-      - name: Generate Gradle wrapper
+          echo "Using sdkmanager: $SDKMANAGER"
+
+          # Terima semua lisensi secara otomatis
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+
+          # Install platform, build-tools, cmake, dan ndk
+          "$SDKMANAGER" \
+            "platform-tools" \
+            "platforms;android-34" \
+            "build-tools;34.0.0" \
+            "cmake;3.22.1" \
+            "ndk;26.1.10909125"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+
+      - name: Generate Gradle wrapper (if missing)
         run: |
-          gradle wrapper --gradle-version 8.5
+          if [ ! -f "./gradlew" ]; then
+            gradle wrapper --gradle-version 8.5
+          fi
+          chmod +x gradlew
 
       - name: Build Debug APK
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: varmintz-native-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
