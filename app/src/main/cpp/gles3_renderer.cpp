@@ -8,13 +8,25 @@
 namespace varmintz {
 
 namespace {
-constexpr const char* kVertSrc = R"GLSL(#version 300 es
+constexpr const char* kVertSolidSrc = R"GLSL(#version 300 es
 layout(location = 0) in vec2 aPos;
 uniform vec2 uStageSize;
 uniform vec4 uRect; // x, y, w, h
+void main() {
+    vec2 px = uRect.xy + aPos * uRect.zw;
+    vec2 ndc = (px / uStageSize) * 2.0 - 1.0;
+    gl_Position = vec4(ndc.x, -ndc.y, 0.0, 1.0);
+}
+)GLSL";
+
+constexpr const char* kVertTexSrc = R"GLSL(#version 300 es
+layout(location = 0) in vec2 aPos;
+uniform vec2 uStageSize;
+uniform vec4 uRect; // x, y, w, h
+uniform float uFlipH;
 out vec2 vUv;
 void main() {
-    vUv = aPos;
+    vUv = vec2(uFlipH > 0.5 ? (1.0 - aPos.x) : aPos.x, aPos.y);
     vec2 px = uRect.xy + aPos * uRect.zw;
     vec2 ndc = (px / uStageSize) * 2.0 - 1.0;
     gl_Position = vec4(ndc.x, -ndc.y, 0.0, 1.0);
@@ -35,9 +47,16 @@ precision mediump float;
 in vec2 vUv;
 uniform sampler2D uTex;
 uniform float uAlpha;
+uniform float uWhiteKey;
 out vec4 fragColor;
 void main() {
     vec4 c = texture(uTex, vUv);
+    if (uWhiteKey > 0.5 && c.r > 0.96 && c.g > 0.96 && c.b > 0.96) {
+        discard;
+    }
+    if (c.a * uAlpha < 0.01) {
+        discard;
+    }
     fragColor = vec4(c.rgb, c.a * uAlpha);
 }
 )GLSL";
@@ -79,8 +98,8 @@ GLuint linkProgram(const char* vsrc, const char* fsrc) {
 } // namespace
 
 bool Gles3Renderer::init() {
-    program_ = linkProgram(kVertSrc, kFragSolidSrc);
-    texProgram_ = linkProgram(kVertSrc, kFragTexSrc);
+    program_ = linkProgram(kVertSolidSrc, kFragSolidSrc);
+    texProgram_ = linkProgram(kVertTexSrc, kFragTexSrc);
     if (!program_ || !texProgram_) return false;
 
     locStageSize_ = glGetUniformLocation(program_, "uStageSize");
@@ -90,6 +109,8 @@ bool Gles3Renderer::init() {
     locTexStageSize_ = glGetUniformLocation(texProgram_, "uStageSize");
     locTexRect_ = glGetUniformLocation(texProgram_, "uRect");
     locTexAlpha_ = glGetUniformLocation(texProgram_, "uAlpha");
+    locTexFlipH_ = glGetUniformLocation(texProgram_, "uFlipH");
+    locTexWhiteKey_ = glGetUniformLocation(texProgram_, "uWhiteKey");
     locTexSampler_ = glGetUniformLocation(texProgram_, "uTex");
 
     static constexpr float kQuad[8] = {
@@ -109,7 +130,7 @@ bool Gles3Renderer::init() {
 
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    LOGI("GLES3 renderer initialized (solid + textured)");
+    LOGI("GLES3 renderer initialized (white-key + flipH + sorted layers)");
     return true;
 }
 
@@ -139,6 +160,26 @@ void Gles3Renderer::resize(int width, int height) {
     }
 }
 
+void Gles3Renderer::beginFrame() {
+    glViewport(0, 0, viewW_, viewH_);
+    glClearColor(0.06f, 0.08f, 0.10f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glViewport(vpX_, vpY_, vpW_, vpH_);
+}
+
+void Gles3Renderer::drawSolidRect(float x, float y, float w, float h, float r, float g, float b, float a) {
+    if (!program_) return;
+    glViewport(vpX_, vpY_, vpW_, vpH_);
+    glUseProgram(program_);
+    glUniform2f(locStageSize_, static_cast<float>(LingoVm::kStageWidth),
+                static_cast<float>(LingoVm::kStageHeight));
+    glUniform4f(locRect_, x, y, w, h);
+    glUniform4f(locColor_, r, g, b, a);
+    glBindVertexArray(vao_);
+    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+    glBindVertexArray(0);
+}
+
 GLuint Gles3Renderer::uploadTextureRGBA(int width, int height, const std::uint8_t* rgbaPixels) {
     if (width <= 0 || height <= 0 || !rgbaPixels) return 0;
     GLuint tex = 0;
@@ -157,7 +198,8 @@ void Gles3Renderer::deleteTexture(GLuint texId) {
     if (texId) glDeleteTextures(1, &texId);
 }
 
-void Gles3Renderer::drawTexturedSprite(GLuint texId, float x, float y, float w, float h, float alpha) {
+void Gles3Renderer::drawTexturedSprite(GLuint texId, float x, float y, float w, float h,
+                                       float alpha, bool flipH, bool whiteKey) {
     if (!texProgram_ || !texId) return;
     glViewport(vpX_, vpY_, vpW_, vpH_);
     glUseProgram(texProgram_);
@@ -165,6 +207,8 @@ void Gles3Renderer::drawTexturedSprite(GLuint texId, float x, float y, float w, 
                 static_cast<float>(LingoVm::kStageHeight));
     glUniform4f(locTexRect_, x, y, w, h);
     glUniform1f(locTexAlpha_, alpha);
+    glUniform1f(locTexFlipH_, flipH ? 1.0f : 0.0f);
+    glUniform1f(locTexWhiteKey_, whiteKey ? 1.0f : 0.0f);
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, texId);
     glUniform1i(locTexSampler_, 0);
@@ -173,37 +217,19 @@ void Gles3Renderer::drawTexturedSprite(GLuint texId, float x, float y, float w, 
     glBindVertexArray(0);
 }
 
-void Gles3Renderer::render(const std::vector<SpriteSlot>& sprites, const TouchControls* controls) {
+void Gles3Renderer::drawControls(const TouchControls* controls) {
+    if (!program_ || !controls) return;
     glViewport(0, 0, viewW_, viewH_);
-    glClearColor(0.05f, 0.06f, 0.08f, 1.0f);
-    glClear(GL_COLOR_BUFFER_BIT);
-
-    if (!program_) return;
     glUseProgram(program_);
     glBindVertexArray(vao_);
-
-    glViewport(vpX_, vpY_, vpW_, vpH_);
-    glUniform2f(locStageSize_, static_cast<float>(LingoVm::kStageWidth),
-                static_cast<float>(LingoVm::kStageHeight));
-    for (const auto& s : sprites) {
-        if (!s.visible) continue;
-        glUniform4f(locRect_, s.x, s.y, s.w, s.h);
-        glUniform4f(locColor_, s.r / 255.0f, s.g / 255.0f, s.b / 255.0f, s.a / 255.0f);
+    glUniform2f(locStageSize_, static_cast<float>(viewW_), static_cast<float>(viewH_));
+    for (const auto& r : controls->rects()) {
+        bool pressed = controls->isPressed(r.button);
+        float alpha = pressed ? std::min(1.0f, (r.a + 75.0f) / 255.0f) : (r.a / 255.0f);
+        glUniform4f(locRect_, r.x, r.y, r.w, r.h);
+        glUniform4f(locColor_, r.r / 255.0f, r.g / 255.0f, r.b / 255.0f, alpha);
         glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
     }
-
-    if (controls != nullptr) {
-        glViewport(0, 0, viewW_, viewH_);
-        glUniform2f(locStageSize_, static_cast<float>(viewW_), static_cast<float>(viewH_));
-        for (const auto& r : controls->rects()) {
-            bool pressed = controls->isPressed(r.button);
-            float alpha = pressed ? std::min(1.0f, (r.a + 75.0f) / 255.0f) : (r.a / 255.0f);
-            glUniform4f(locRect_, r.x, r.y, r.w, r.h);
-            glUniform4f(locColor_, r.r / 255.0f, r.g / 255.0f, r.b / 255.0f, alpha);
-            glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
-        }
-    }
-
     glBindVertexArray(0);
 }
 

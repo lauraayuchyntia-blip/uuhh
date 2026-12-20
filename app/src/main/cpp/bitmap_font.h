@@ -1,0 +1,93 @@
+#pragma once
+#include "gles3_renderer.h"
+#include <cctype>
+#include <cstdint>
+#include <string>
+
+namespace varmintz {
+
+// Minimal 5x7 uppercase/digit/symbol bitmap font rendered via solid quads.
+inline const std::uint8_t* glyph5x7(char c) {
+    static const std::uint8_t kSpace[7] = {0,0,0,0,0,0,0};
+    static const std::uint8_t k0[7] = {0x0E,0x11,0x13,0x15,0x19,0x11,0x0E};
+    static const std::uint8_t k1[7] = {0x04,0x0C,0x04,0x04,0x04,0x04,0x0E};
+    static const std::uint8_t k2[7] = {0x0E,0x11,0x01,0x02,0x04,0x08,0x1F};
+    static const std::uint8_t k3[7] = {0x1F,0x02,0x04,0x02,0x01,0x11,0x0E};
+    static const std::uint8_t k4[7] = {0x02,0x06,0x0A,0x12,0x1F,0x02,0x02};
+    static const std::uint8_t k5[7] = {0x1F,0x10,0x1E,0x01,0x01,0x11,0x0E};
+    static const std::uint8_t k6[7] = {0x06,0x08,0x10,0x1E,0x11,0x11,0x0E};
+    static const std::uint8_t k7[7] = {0x1F,0x01,0x02,0x04,0x08,0x08,0x08};
+    static const std::uint8_t k8[7] = {0x0E,0x11,0x11,0x0E,0x11,0x11,0x0E};
+    static const std::uint8_t k9[7] = {0x0E,0x11,0x11,0x0F,0x01,0x02,0x0C};
+    static const std::uint8_t kA[7] = {0x0E,0x11,0x11,0x1F,0x11,0x11,0x11};
+    static const std::uint8_t kB[7] = {0x1E,0x11,0x11,0x1E,0x11,0x11,0x1E};
+    static const std::uint8_t kC[7] = {0x0E,0x11,0x10,0x10,0x10,0x11,0x0E};
+    static const std::uint8_t kD[7] = {0x1C,0x12,0x11,0x11,0x11,0x12,0x1C};
+    static const std::uint8_t kE[7] = {0x1F,0x10,0x10,0x1E,0x10,0x10,0x1F};
+    static const std::uint8_t kF[7] = {0x1F,0x10,0x10,0x1E,0x10,0x10,0x10};
+    static const std::uint8_t kG[7] = {0x0E,0x11,0x10,0x17,0x11,0x11,0x0F};
+    static const std::uint8_t kH[7] = {0x11,0x11,0x11,0x1F,0x11,0x11,0x11};
+    static const std::uint8_t kI[7] = {0x0E,0x04,0x04,0x04,0x04,0x04,0x0E};
+    static const std::uint8_t kJ[7] = {0x07,0x02,0x02,0x02,0x02,0x12,0x0C};
+    static const std::uint8_t kK[7] = {0x11,0x12,0x14,0x18,0x14,0x12,0x11};
+    static const std::uint8_t kL[7] = {0x10,0x10,0x10,0x10,0x10,0x10,0x1F};
+    static const std::uint8_t kM[7] = {0x11,0x1B,0x15,0x15,0x11,0x11,0x11};
+    static const std::uint8_t kN[7] = {0x11,0x11,0x19,0x15,0x13,0x11,0x11};
+    static const std::uint8_t kO[7] = {0x0E,0x11,0x11,0x11,0x11,0x11,0x0E};
+    static const std::uint8_t kP[7] = {0x1E,0x11,0x11,0x1E,0x10,0x10,0x10};
+    static const std::uint8_t kQ[7] = {0x0E,0x11,0x11,0x11,0x15,0x12,0x0D};
+    static const std::uint8_t kR[7] = {0x1E,0x11,0x11,0x1E,0x14,0x12,0x11};
+    static const std::uint8_t kS[7] = {0x0F,0x10,0x10,0x0E,0x01,0x01,0x1E};
+    static const std::uint8_t kT[7] = {0x1F,0x04,0x04,0x04,0x04,0x04,0x04};
+    static const std::uint8_t kU[7] = {0x11,0x11,0x11,0x11,0x11,0x11,0x0E};
+    static const std::uint8_t kV[7] = {0x11,0x11,0x11,0x11,0x11,0x0A,0x04};
+    static const std::uint8_t kW[7] = {0x11,0x11,0x11,0x15,0x15,0x15,0x0A};
+    static const std::uint8_t kX[7] = {0x11,0x11,0x0A,0x04,0x0A,0x11,0x11};
+    static const std::uint8_t kY[7] = {0x11,0x11,0x11,0x0A,0x04,0x04,0x04};
+    static const std::uint8_t kZ[7] = {0x1F,0x01,0x02,0x04,0x08,0x10,0x1F};
+    static const std::uint8_t kSlash[7] = {0x00,0x01,0x02,0x04,0x08,0x10,0x00};
+    static const std::uint8_t kDash[7]  = {0x00,0x00,0x00,0x1F,0x00,0x00,0x00};
+    static const std::uint8_t kColon[7] = {0x00,0x04,0x04,0x00,0x04,0x04,0x00};
+
+    switch (std::toupper(static_cast<unsigned char>(c))) {
+        case '0': return k0; case '1': return k1; case '2': return k2; case '3': return k3;
+        case '4': return k4; case '5': return k5; case '6': return k6; case '7': return k7;
+        case '8': return k8; case '9': return k9;
+        case 'A': return kA; case 'B': return kB; case 'C': return kC; case 'D': return kD;
+        case 'E': return kE; case 'F': return kF; case 'G': return kG; case 'H': return kH;
+        case 'I': return kI; case 'J': return kJ; case 'K': return kK; case 'L': return kL;
+        case 'M': return kM; case 'N': return kN; case 'O': return kO; case 'P': return kP;
+        case 'Q': return kQ; case 'R': return kR; case 'S': return kS; case 'T': return kT;
+        case 'U': return kU; case 'V': return kV; case 'W': return kW; case 'X': return kX;
+        case 'Y': return kY; case 'Z': return kZ;
+        case '/': return kSlash; case '-': return kDash; case ':': return kColon;
+        default: return kSpace;
+    }
+}
+
+inline void drawBitmapText(Gles3Renderer& renderer, const std::string& text,
+                           float x, float y, float scale,
+                           float r, float g, float b, float a = 1.0f) {
+    float cx = x;
+    for (char ch : text) {
+        const std::uint8_t* rows = glyph5x7(ch);
+        for (int row = 0; row < 7; ++row) {
+            for (int col = 0; col < 5; ++col) {
+                if (rows[row] & (1u << (4 - col))) {
+                    renderer.drawSolidRect(cx + col * scale, y + row * scale,
+                                           scale, scale, r, g, b, a);
+                }
+            }
+        }
+        cx += 6.0f * scale;
+    }
+}
+
+inline void drawBitmapTextCentered(Gles3Renderer& renderer, const std::string& text,
+                                   float centerX, float y, float scale,
+                                   float r, float g, float b, float a = 1.0f) {
+    float totalW = static_cast<float>(text.size()) * 6.0f * scale - scale;
+    drawBitmapText(renderer, text, centerX - totalW * 0.5f, y, scale, r, g, b, a);
+}
+
+} // namespace varmintz

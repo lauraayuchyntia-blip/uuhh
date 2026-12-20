@@ -2,6 +2,7 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <variant>
 #include <vector>
@@ -20,6 +21,12 @@ struct LingoSpriteRef {
 
 struct LingoMemberRef {
     std::int32_t memberId = 0;
+    std::string memberName;
+};
+
+struct LingoScriptRef {
+    std::uint16_t scriptChunkId = 0;
+    std::string scriptName;
 };
 
 struct LingoPoint {
@@ -36,6 +43,7 @@ struct LingoRect {
 
 struct LingoList;
 struct LingoPropList;
+struct LingoObject;
 
 using LingoValue = std::variant<
     LingoVoid,
@@ -45,18 +53,26 @@ using LingoValue = std::variant<
     LingoSymbol,
     LingoSpriteRef,
     LingoMemberRef,
+    LingoScriptRef,
     LingoPoint,
     LingoRect,
     std::shared_ptr<LingoList>,
-    std::shared_ptr<LingoPropList>
+    std::shared_ptr<LingoPropList>,
+    std::shared_ptr<LingoObject>
 >;
 
 struct LingoList {
     std::vector<LingoValue> items;
+    bool noRet = false; // set by kOpPushArgListNoRet
 };
 
 struct LingoPropList {
     std::vector<std::pair<LingoValue, LingoValue>> entries;
+};
+
+struct LingoObject {
+    std::uint16_t scriptChunkId = 0;
+    std::unordered_map<std::string, LingoValue> props;
 };
 
 inline bool lingoTruthy(const LingoValue& v) {

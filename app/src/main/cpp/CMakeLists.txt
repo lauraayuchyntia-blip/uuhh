@@ -14,6 +14,7 @@ target_include_directories(native_app_glue PUBLIC
 add_library(varmintz_native SHARED
     android_main.cpp
     lingo_vm.cpp
+    game_engine.cpp
     gles3_renderer.cpp
     touch_controls.cpp
     audio_player.cpp

@@ -12,11 +12,14 @@ public:
     bool init();
     void shutdown();
     void resize(int width, int height);
-    void render(const std::vector<SpriteSlot>& sprites, const TouchControls* controls = nullptr);
+    void beginFrame();
+    void drawSolidRect(float x, float y, float w, float h, float r, float g, float b, float a);
+    void drawTexturedSprite(GLuint texId, float x, float y, float w, float h,
+                            float alpha = 1.0f, bool flipH = false, bool whiteKey = true);
+    void drawControls(const TouchControls* controls);
 
     GLuint uploadTextureRGBA(int width, int height, const std::uint8_t* rgbaPixels);
     void deleteTexture(GLuint texId);
-    void drawTexturedSprite(GLuint texId, float x, float y, float w, float h, float alpha = 1.0f);
 
     void screenToStage(float sx, float sy, float& outX, float& outY) const;
 
@@ -31,6 +34,8 @@ private:
     GLint locTexStageSize_ = -1;
     GLint locTexRect_ = -1;
     GLint locTexAlpha_ = -1;
+    GLint locTexFlipH_ = -1;
+    GLint locTexWhiteKey_ = -1;
     GLint locTexSampler_ = -1;
 
     int viewW_ = 640;
