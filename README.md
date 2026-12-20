@@ -1,36 +1,26 @@
-# Varmintz Remake (Python + Kivy)
+# Varmintz Native Static Recompiler + GLES3 Android Scaffold
 
-Game baru bergaya Varmintz (bukan port dari game aslinya). 6 level, 3 nyawa, skor tertinggi tersimpan.
+Proyek ini adalah *scaffold* **native C++17 + OpenGL ES 3.0 (`NativeActivity`)** yang ringan (tanpa WebView, tanpa Wine, tanpa Box86) untuk menjalankan bytecode Lingo Varmintz langsung di CPU ARM Android (`arm64-v8a` / `armeabi-v7a`, Android 10 / API 29+).
 
-## Cara main
-- Geser jari di mana saja untuk bergerak (joystick melayang). PC: panah/WASD.
-- TRAP (tombol merah / Spasi): pasang jebakan, varmint yang kena membeku 5 detik.
-- Ambil boots di sudut: varmint jadi biru dan bisa diinjak (skor berantai).
-- Habiskan semua wortel untuk lanjut level. Tombol II / P = jeda.
+## Yang sudah jalan & terverifikasi
+- **`tools/lingo_recomp.py`**: parser Afterburner `XFIR`/`ABMP`/`FGEI` (zlib) yang mengekstrak `Lnam` (1.190 simbol), 58 script `Lscr`, dan tabel handler langsung dari `rac-code.cct` **tanpa menyentuh/mem-bypass `Xtras/ValidateKeyXtra.x32`**.
+- **`app/src/main/cpp/generated/`**: header C++17 statis hasil ekstraksi (`lingo_symbols.h`, `varmintz_bytecode.h`).
+- **`app/src/main/cpp/lingo_vm.cpp`**: VM Lingo stack-based C++17 minimal (tagged-union `std::variant`, tanpa RTTI, static `c++_static`).
+- **`app/src/main/cpp/gles3_renderer.cpp`**: renderer OpenGL ES 3.0 ringan (aspect-fit 640×480, ramah PowerVR GE8320).
+- **`.github/workflows/build-apk.yml`**: build APK otomatis lewat GitHub Actions.
 
-## Jalankan di PC
-    pip install kivy
-    python main.py
+## Yang masih perlu ditambahkan untuk game penuh
+1. Verifikasi offset lengkap record handler `Lscr` Director 8.5.1 dan implementasi seluruh opcode Lingo yang dipakai Varmintz di `lingo_vm.cpp` (termasuk `literals`, `locals`, `globals`, dan `call`).
+2. Decoder `BITD` (bitmap/RLE) + `ALFA` + `snd ` (PCM/IMA-ADPCM) + `STXT` dari `rac-art.cct`, `rac-enem.cct`, `rac-obst.cct`, `rac-snd.cct`, dan `rac-world.cct`.
+3. Parser timeline `VWSC` (Score) di `varmintz.dcr` untuk menghubungkan sprite channel ke tekstur GLES3 dan audio OpenSL ES / AAudio.
+4. Catatan: `Xtras/ValidateKeyXtra.x32` adalah plugin Windows native pengecek lisensi sehingga **tidak didukung dan tidak di-bypass** di proyek ini.
 
-## Bangun APK (Linux/WSL)
-    pip install buildozer cython
-    buildozer android debug
-    # hasil: bin/*.apk  -> pindahkan ke HP lalu install
+## Cara build APK (GitHub Actions)
+1. Upload/extract isi zip ini ke repo GitHub kamu.
+2. Buka tab **Actions** → pilih **Build Native Android APK** → klik **Run workflow**.
+3. Download artifact **`varmintz-native-debug-apk`** (`app-debug.apk`).
 
-## Coba tanpa build
-Install Pydroid 3 di Android, pasang paket `kivy` dari menu Pip, buka `main.py`, tekan Run.
-(Tidak diuji di sini.)
-
-## Tes
-    python tests/test_game.py
-    python tests/test_kivy_smoke.py
-    python make_sounds.py   # membuat ulang efek suara
-
-## Build lewat GitHub Actions (tanpa PC Linux)
-1. Buat repo GitHub, unggah isi folder ini, buka tab Actions > "Build APK" > Run workflow.
-2. Setelah selesai, unduh artifact `varmintz-apk` (isinya file .apk) lalu install di HP.
-
-## Ekstrak installer asli lewat GitHub Actions (Wine)
-1. Pakai repo PRIVATE. Letakkan `varmintz_setup.exe` di `installer/`.
-2. Actions > "Extract Varmintz installer (Wine)" > Run workflow.
-3. Unduh artifact `varmintz-installed` (folder game + listing.txt).
+## Regenerasi header C++ dari archive lokal
+```bash
+python3 tools/lingo_recomp.py /path/to/varmintz-installed.zip .
+```

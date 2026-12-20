@@ -1,0 +1,209 @@
+{
+  "archives": {
+    "rac-art.cct": {
+      "abmp_entries": 100,
+      "ils_extracted": 53,
+      "tags": {
+        "ALFA": 1,
+        "BITD": 6,
+        "CAS*": 1,
+        "CASt": 46,
+        "Cinf": 1,
+        "DRCF": 1,
+        "Fmap": 1,
+        "ILS ": 1,
+        "KEY*": 1,
+        "LctX": 1,
+        "Lnam": 1,
+        "STXT": 26,
+        "VERS": 1,
+        "XMED": 11,
+        "ediM": 1
+      }
+    },
+    "rac-bonus.cct": {
+      "abmp_entries": 24,
+      "ils_extracted": 14,
+      "tags": {
+        "BITD": 3,
+        "CAS*": 1,
+        "CASt": 8,
+        "Cinf": 1,
+        "DRCF": 1,
+        "ILS ": 1,
+        "KEY*": 1,
+        "LctX": 1,
+        "Lnam": 1,
+        "VERS": 1,
+        "XMED": 5
+      }
+    },
+    "rac-code.cct": {
+      "abmp_entries": 139,
+      "ils_extracted": 130,
+      "tags": {
+        "CAS*": 1,
+        "CASt": 65,
+        "Cinf": 1,
+        "DRCF": 1,
+        "Fmap": 1,
+        "ILS ": 1,
+        "KEY*": 1,
+        "LctX": 1,
+        "Lnam": 1,
+        "Lscr": 58,
+        "STXT": 7,
+        "VERS": 1
+      }
+    },
+    "rac-enem.cct": {
+      "abmp_entries": 480,
+      "ils_extracted": 243,
+      "tags": {
+        "BITD": 230,
+        "CAS*": 1,
+        "CASt": 236,
+        "Cinf": 1,
+        "DRCF": 1,
+        "ILS ": 1,
+        "KEY*": 1,
+        "LctX": 1,
+        "Lnam": 1,
+        "Lscr": 1,
+        "VERS": 1,
+        "XMED": 5
+      }
+    },
+    "rac-obst.cct": {
+      "abmp_entries": 192,
+      "ils_extracted": 98,
+      "tags": {
+        "BITD": 91,
+        "CAS*": 1,
+        "CASt": 92,
+        "Cinf": 1,
+        "DRCF": 1,
+        "ILS ": 1,
+        "KEY*": 1,
+        "LctX": 1,
+        "Lnam": 1,
+        "VERS": 1,
+        "XMED": 1
+      }
+    },
+    "rac-paths.cct": {
+      "abmp_entries": 64,
+      "ils_extracted": 34,
+      "tags": {
+        "BITD": 27,
+        "CAS*": 1,
+        "CASt": 28,
+        "Cinf": 1,
+        "DRCF": 1,
+        "ILS ": 1,
+        "KEY*": 1,
+        "LctX": 1,
+        "Lnam": 1,
+        "VERS": 1,
+        "XMED": 1
+      }
+    },
+    "rac-plat.cct": {
+      "abmp_entries": 54,
+      "ils_extracted": 29,
+      "tags": {
+        "BITD": 23,
+        "CAS*": 1,
+        "CASt": 23,
+        "Cinf": 1,
+        "DRCF": 1,
+        "ILS ": 1,
+        "KEY*": 1,
+        "LctX": 1,
+        "Lnam": 1,
+        "VERS": 1
+      }
+    },
+    "rac-snd.cct": {
+      "abmp_entries": 703,
+      "ils_extracted": 277,
+      "tags": {
+        "CAS*": 1,
+        "CASt": 269,
+        "Cinf": 1,
+        "DRCF": 1,
+        "Fmap": 1,
+        "ILS ": 1,
+        "KEY*": 1,
+        "LctX": 1,
+        "Lnam": 1,
+        "Lscr": 1,
+        "STXT": 112,
+        "VERS": 1,
+        "cupt": 156,
+        "snd ": 156
+      }
+    },
+    "rac-world.cct": {
+      "abmp_entries": 131,
+      "ils_extracted": 68,
+      "tags": {
+        "CAS*": 1,
+        "CASt": 61,
+        "Cinf": 1,
+        "DRCF": 1,
+        "Fmap": 1,
+        "ILS ": 1,
+        "KEY*": 1,
+        "LctX": 1,
+        "Lnam": 1,
+        "STXT": 61,
+        "VERS": 1
+      }
+    },
+    "varmintz.dcr": {
+      "abmp_entries": 15,
+      "ils_extracted": 12,
+      "tags": {
+        "Cinf": 1,
+        "DRCF": 1,
+        "FXmp": 1,
+        "Fmap": 1,
+        "ILS ": 1,
+        "KEY*": 1,
+        "LctX": 1,
+        "Lnam": 1,
+        "MCsL": 1,
+        "Sord": 1,
+        "VERS": 1,
+        "VWFI": 1,
+        "VWLB": 1,
+        "VWSC": 1,
+        "XTRl": 1
+      }
+    },
+    "vmz-online.cct": {
+      "abmp_entries": 19,
+      "ils_extracted": 16,
+      "tags": {
+        "CAS*": 1,
+        "CASt": 5,
+        "Cinf": 1,
+        "DRCF": 1,
+        "Fmap": 1,
+        "ILS ": 1,
+        "KEY*": 1,
+        "LctX": 1,
+        "Lnam": 1,
+        "Lscr": 4,
+        "STXT": 1,
+        "VERS": 1
+      }
+    }
+  },
+  "totals": {
+    "scripts": 58,
+    "handlers": 402,
+    "symbols": 1190
+  }
+}
