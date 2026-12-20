@@ -18,28 +18,32 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK & NDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android platform, CMake & NDK
         run: |
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "cmake;3.22.1" "ndk;26.1.10909125"
+          SDKMANAGER=$(command -v sdkmanager || ls -d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -n 1)
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0" "cmake;3.22.1" "ndk;26.1.10909125"
 
       - name: Generate AOT C++ handlers from rac-code.cct
         run: |
           python3 tools/aot_lingo_to_cpp.py
 
-      - name: Generate Gradle wrapper
-        run: |
-          gradle wrapper --gradle-version 8.5
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+          validate-wrappers: false
 
       - name: Build Debug APK
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          gradle assembleDebug --no-daemon -Pandroid.injected.build.abi=arm64-v8a
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/26.1.10909125
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: varmintz-native-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
