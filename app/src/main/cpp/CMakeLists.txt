@@ -15,6 +15,8 @@ add_library(varmintz_native SHARED
     android_main.cpp
     lingo_vm.cpp
     gles3_renderer.cpp
+    touch_controls.cpp
+    audio_player.cpp
 )
 
 target_include_directories(varmintz_native PRIVATE
@@ -31,5 +33,6 @@ target_link_libraries(varmintz_native
     android
     EGL
     GLESv3
+    OpenSLES
     log
 )

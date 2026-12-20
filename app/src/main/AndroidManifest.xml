@@ -5,6 +5,8 @@
 
     <application
         android:label="Varmintz Native"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:hasCode="false"
         android:allowBackup="false">
 

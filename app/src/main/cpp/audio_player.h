@@ -1,0 +1,37 @@
+#pragma once
+#include <cstdint>
+#include <string>
+#include <vector>
+
+namespace varmintz {
+
+struct SoundClip {
+    std::uint32_t sampleRate = 22050;
+    std::uint16_t channels = 1;
+    std::uint16_t bitsPerSample = 8;
+    std::vector<std::uint8_t> pcm;
+};
+
+class AudioPlayer {
+public:
+    bool init();
+    void shutdown();
+    bool playPcm(const SoundClip& clip);
+    bool playWavMemory(const std::uint8_t* data, std::size_t size);
+    bool isInitialized() const { return initialized_; }
+
+    static bool parseWav(const std::uint8_t* data, std::size_t size, SoundClip& out);
+
+private:
+    bool initialized_ = false;
+#ifdef __ANDROID__
+    void* engineObj_ = nullptr;
+    void* engineItf_ = nullptr;
+    void* mixObj_ = nullptr;
+    void* playerObj_ = nullptr;
+    void* playerPlay_ = nullptr;
+    void* playerQueue_ = nullptr;
+#endif
+};
+
+} // namespace varmintz
